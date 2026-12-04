@@ -92,8 +92,13 @@ fn run() {
     let mut src = String::new();
     std::io::stdin().read_to_string(&mut src).expect("stdin");
     let reqs: Vec<serde_json::Value> = serde_json::from_str(&src).expect("json");
+    // the engine as Laravel Rust 0.2 sets it up (laravel-rust-http src/view/jinja.rs): SemiStrict, a formatter that prints
+    // none as "" and bools as true/false, its own escaping, and escape/e filters that fail on undefined
     let mut env = minijinja::Environment::new();
-    env.set_undefined_behavior(minijinja::UndefinedBehavior::Chainable);
+    env.set_undefined_behavior(minijinja::UndefinedBehavior::SemiStrict);
+    env.set_formatter(format);
+    env.add_filter("escape", escape_filter);
+    env.add_filter("e", escape_filter);
     ui8kit_minijinja::register(&mut env);
     let out: Vec<String> = reqs
         .iter()
@@ -122,6 +127,37 @@ fn run() {
         })
         .collect();
     println!("{}", serde_json::to_string(&out).expect("json"));
+}
+
+fn escape(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\\'', "&#039;")
+}
+
+fn format(out: &mut minijinja::Output<'_>, state: &minijinja::State<'_, '_>, v: &minijinja::Value) -> Result<(), minijinja::Error> {
+    if v.is_none() {
+        return Ok(());
+    }
+    if v.kind() == minijinja::value::ValueKind::Bool {
+        return Ok(out.write_str(if v.is_true() { "true" } else { "false" })?);
+    }
+    if state.auto_escape() != minijinja::AutoEscape::Html || v.is_safe() {
+        return minijinja::escape_formatter(out, state, v);
+    }
+    match v.as_str() {
+        Some(t) => Ok(out.write_str(&escape(t))?),
+        None => minijinja::escape_formatter(out, state, v),
+    }
+}
+
+fn escape_filter(v: &minijinja::Value) -> Result<minijinja::Value, minijinja::Error> {
+    if v.is_safe() {
+        return Ok(v.clone());
+    }
+    if v.is_undefined() {
+        return Err(minijinja::Error::from(minijinja::ErrorKind::UndefinedError));
+    }
+    let t = if v.is_none() { String::new() } else { v.to_string() };
+    Ok(minijinja::Value::from_safe_string(escape(&t)))
 }
 `;
 /** renders `{template, p, children?, markup?}` requests (templates by their crate path) through the MiniJinja harness */
