@@ -111,7 +111,7 @@ export function ${name}(props: ${name}Props) {
       return [[`jinja2/src/compose/${kebab(name)}.html.j2`, `{#- ${HEAD}
     ${name}: Button + Lucide icons. Props (p): Variant, Size,${ctrl ? " Controls," : ""} AriaLabel, Class, Attrs. -#}
 {%- set a = {${fixed}, 'aria-label': p['AriaLabel'] or '${b.label}'} %}
-${ctrl ? "{%- if p['Controls'] %}{%- set _ = a.update({'aria-controls': p['Controls']}) %}{%- endif %}\n" : ""}{%- set _ = a.update(p['Attrs'] or {}) %}
+${ctrl ? "{%- if p['Controls'] %}{%- set a = compose_merge(a, {'aria-controls': p['Controls']}) %}{%- endif %}\n" : ""}{%- set a = compose_merge(a, p['Attrs'] or {}) %}
 {%- set icons %}${icons((c, s) => `{% with p = {'Class': '${c}'}, children = '${s}'|safe %}{% include 'ui/icon/icon.html.j2' %}{% endwith %}`)}{% endset %}
 {%- with p = {'Type': 'button', 'Class': compose_join([compose_rc('${b.recipe}', {'variant': p['Variant'], 'size': p['Size']}), p['Class']]), 'Attrs': a}, children = icons %}{% include 'ui/button/button.html.j2' %}{% endwith %}`]];
     }
@@ -275,7 +275,7 @@ export function Breadcrumb(props: BreadcrumbProps) {
     Breadcrumb: Box nav > ol > li, Link or Text span. Props (p): Items [{label, href, current, disabled}], AriaLabel, Class, Attrs. -#}
 {%- set lis %}{% for it in p['Items'] or [] %}{% set c = compose_join(['${BC.item}', '${BC.current}' if it['current'] else ('${BC.disabled}' if it['disabled'] else '${BC.link}')]) %}{% set a = {'aria-current': 'page'} if it['current'] else {} %}{% set inner %}{% if it['href'] and not it['disabled'] %}{% with p = {'Href': it['href'], 'Class': c, 'Attrs': a}, children = it['label']|e %}{% include 'ui/link/link.html.j2' %}{% endwith %}{% else %}{% with p = {'Tag': 'span', 'Class': c, 'Attrs': a}, children = it['label']|e %}{% include 'ui/text/text.html.j2' %}{% endwith %}{% endif %}{% endset %}{% with p = {'Tag': 'li', 'Class': '${BC.li}'}, children = inner %}{% include 'ui/box/box.html.j2' %}{% endwith %}{% endfor %}{% endset %}
 {%- set ol %}{% with p = {'Tag': 'ol', 'Class': '${BC.ol}'}, children = lis %}{% include 'ui/box/box.html.j2' %}{% endwith %}{% endset %}
-{%- set a = {'aria-label': p['AriaLabel'] or 'Breadcrumb'} %}{%- set _ = a.update(p['Attrs'] or {}) %}
+{%- set a = compose_merge({'aria-label': p['AriaLabel'] or 'Breadcrumb'}, p['Attrs'] or {}) %}
 {%- with p = {'Tag': 'nav', 'Class': compose_join(['${BC.nav}', p['Class']]), 'Attrs': a}, children = ol %}{% include 'ui/box/box.html.j2' %}{% endwith %}`]];
     case "twig": return [["twig/src/compose/Breadcrumb.html.twig", `{# ${HEAD} #}
 {# Breadcrumb: Box nav > ol > li, Link or Text span. Params: items [{label, href, current, disabled}], ariaLabel, class, attrs. #}

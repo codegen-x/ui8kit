@@ -124,7 +124,7 @@ type PortableFlagIr = true | { portable: false; reason: string };
 /** the portability of a spec: svelte and react always named, the other runtimes optional */
 export type Portable = { svelte: PortableFlagIr; react: PortableFlagIr } & Partial<Record<"vue" | "solid" | "jinja2" | "twig" | "latte" | "templ", PortableFlagIr>>;
 /** the runtimes kit-compose generates every portable organism, part and pattern for (packages/kit-compose/<rt>/src/{blocks,components}) */
-export const ORGANISM_RUNTIMES = ["svelte", "react", "vue", "solid", "jinja2", "twig", "latte", "templ"] as const;
+export const ORGANISM_RUNTIMES = ["svelte", "react", "vue", "solid", "jinja2", "minijinja", "twig", "latte", "templ"] as const;
 /** the runtimes with a host app that serves the screens (apps/host-<rt>/gen/screens) */
 export const SCREEN_RUNTIMES = ["svelte", "react", "vue", "solid"] as const;
 const allPortable = <T extends readonly string[]>(rts: T) => Object.fromEntries(rts.map((r) => [r, true])) as { svelte: true; react: true } & Record<T[number], true>;

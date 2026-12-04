@@ -11,8 +11,8 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../.
 const ROOTS = ["apps", "packages", "package.json", ".github"];
 const SKIP = new Set(["node_modules", "vendor", ".venv", "__pycache__", ".git", "dist"]);
 const SELF = path.relative(repo, fileURLToPath(import.meta.url));
-const EXT = /\.(ts|tsx|mts|js|mjs|cjs|svelte|vue|py|php|go|templ|j2|twig|latte|json|css|ya?ml)$/;
-const RUNTIMES = "svelte|react|vue|solid|templ|twig|jinja2|latte";
+const EXT = /\.(ts|tsx|mts|js|mjs|cjs|svelte|vue|py|php|go|templ|j2|twig|latte|rs|html|json|css|ya?ml)$/;
+const RUNTIMES = "svelte|react|vue|solid|templ|twig|jinja2|minijinja|latte";
 const RULES = [
   [/(?:from|import)\s*\(?\s*["'][^"']*(?:^|\/|["'])xgen\//, "import from xgen/"],
   [/["']@ui8kit\/xgen-[-\w]*["'/]/, "import of an @ui8kit/xgen-* package"],

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "ui8kit monorepo (UI8Kit 3 primitives in packages/kit via the ui8kit CLI): packages/compose-gen (specs, schemas, fixtures and the generator of the composition layer), packages/kit-compose (compositions over the v3 primitives, organisms for Svelte, React, Vue, Solid, Go templ, Twig, Jinja2 and Latte), packages/skins, one shared app package, and one host app per JS runtime that serves every screen spec by name. Bun workspaces.",
+  "description": "ui8kit monorepo (UI8Kit 3 primitives in packages/kit via the ui8kit CLI): packages/compose-gen (specs, schemas, fixtures and the generator of the composition layer), packages/kit-compose (compositions over the v3 primitives, organisms for Svelte, React, Vue, Solid, Go templ, Twig, Jinja2, MiniJinja and Latte), packages/skins, one shared app package, and one host app per JS runtime that serves every screen spec by name. Bun workspaces.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -53,13 +53,13 @@
     "compose:build": "bun packages/kit-compose/src/build.ts",
     "compose:check": "bun packages/compose-gen/check.ts && bun packages/kit-compose/src/build.ts --check && bun packages/kit-compose/src/organisms.ts --check && bun packages/kit-compose/src/server-organisms.ts --check && bun packages/kit-compose/src/hosts.ts --check",
     "compose:hosts": "bun packages/kit-compose/src/hosts.ts",
-    "gates:source": "node packages/ui-gates/bin/ui-gates.mjs source packages/kit-compose/react packages/kit-compose/svelte packages/kit-compose/vue packages/kit-compose/solid packages/kit-compose/jinja2 packages/kit-compose/twig packages/kit-compose/latte packages/kit-compose/templ/src",
+    "gates:source": "node packages/ui-gates/bin/ui-gates.mjs source packages/kit-compose/react packages/kit-compose/svelte packages/kit-compose/vue packages/kit-compose/solid packages/kit-compose/jinja2 packages/kit-compose/minijinja packages/kit-compose/twig packages/kit-compose/latte packages/kit-compose/templ/src",
     "e2e": "bun packages/compose-gen/e2e.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
     "html-validate": "^11.16.2",
     "ui8px": "^0.3.0",
-    "ui8kit": "3.2.1"
+    "ui8kit": "3.6.1"
   }
 }

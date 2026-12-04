@@ -695,6 +695,30 @@
             }
           ]
         },
+        "minijinja": {
+          "oneOf": [
+            {
+              "const": true
+            },
+            {
+              "type": "object",
+              "properties": {
+                "portable": {
+                  "const": false
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 8
+                }
+              },
+              "required": [
+                "portable",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
         "twig": {
           "oneOf": [
             {

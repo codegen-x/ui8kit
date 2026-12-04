@@ -56,6 +56,7 @@
     "vue": true,
     "solid": true,
     "jinja2": true,
+    "minijinja": true,
     "twig": true,
     "latte": true,
     "templ": true

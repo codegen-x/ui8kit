@@ -40,6 +40,8 @@ function markupOf(src, kind) {
   if (kind === "vue") { const m = /<template\b[^>]*>([^]*)<\/template>/.exec(s); s = m ? blank(s.slice(0, m.index)) + s.slice(m.index, m.index + m[0].length) + blank(s.slice(m.index + m[0].length)) : blank(s); }
   if (kind === "templ") s = s.replace(/\/\*[^]*?\*\/|\/\/[^\n]*/g, blank);
   if (kind === "twig" || kind === "jinja") s = s.replace(/\{#[^]*?#\}/g, blank).replace(/<!--[^]*?-->/g, blank);
+  // .html is also the MiniJinja template extension: its {# comments #} are not markup
+  if (kind === "html") s = s.replace(/\{#[^]*?#\}/g, blank);
   if (kind === "latte") s = s.replace(/\{\*[^]*?\*\}/g, blank).replace(/<!--[^]*?-->/g, blank);
   return s;
 }

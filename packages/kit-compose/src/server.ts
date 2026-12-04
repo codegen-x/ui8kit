@@ -131,6 +131,7 @@ def environment(kit_root: str, **options: Any):
     env.globals["compose_trail"] = compose_trail
     env.globals["compose_rc"] = rc
     env.globals["compose_join"] = lambda parts: " ".join(str(x) for x in parts if x)
+    env.globals["compose_merge"] = lambda a, b: {**(a or {}), **(b or {})}
     return env
 `;
 

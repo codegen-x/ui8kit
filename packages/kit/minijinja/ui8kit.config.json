@@ -1,0 +1,24 @@
+{
+  "$schema": "https://registry.buildy.tw/schema/config.json",
+  "contractVersion": "2.0.0",
+  "framework": "minijinja",
+  "runtime": "minijinja",
+  "typescript": false,
+  "globalCss": "src/index.css",
+  "dir": "src",
+  "aliases": {
+    "@": "./src",
+    "@/lib": "./src/blocks/presets",
+    "@/utils": "./src/utils",
+    "@/components": "./src/components",
+    "@/ui": "./src/ui",
+    "@/blocks": "./src/blocks",
+    "@/layouts": "./src/layouts",
+    "@/variants": "./src/variants",
+    "@/widgets": "./src/widgets"
+  },
+  "registry": "@ui8kit",
+  "registryUrl": "https://unpkg.com/@ui8kit/registry@3.6.1/r/minijinja",
+  "registryVersion": "3.6.1",
+  "importStyle": "alias"
+}

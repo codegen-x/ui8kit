@@ -1,4 +1,4 @@
-// The output safety of the PHP (Twig, Latte), Python (Jinja2) and Go (templ) runtimes held to the vectors of the TypeScript one
+// The output safety of the PHP (Twig, Latte), Python (Jinja2), Rust (MiniJinja) and Go (templ) runtimes held to the vectors of the TypeScript one
 // (compose-gen/runtimes/core/test/safety-vectors.json, assets/ts/safe.ts): each port reads the vectors and answers them, the
 // answers must be the wanted ones. Without a toolchain the port is skipped; UI8KIT_REQUIRE_ALL_RUNTIMES=1 fails instead.
 import { expect, test } from "bun:test";
@@ -98,6 +98,28 @@ func main() {
 }
 `;
 
+const rs = `use minijinja::Value;
+use probe::ext::organisms::runtime as r;
+
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+    let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&a[1]).expect("vectors")).expect("json");
+    let rows = |k: &str| v[k].as_array().cloned().unwrap_or_default();
+    let val = |x: &serde_json::Value| Value::from_serialize(x);
+    let txt = |x: &serde_json::Value| x.as_str().unwrap_or("").to_owned();
+    let out = serde_json::json!({
+        "url": rows("url").iter().map(|x| serde_json::json!([r::is_safe_url(&txt(&x[0]), x[1].as_bool().unwrap_or(false)), r::url(&val(&x[0]), x[1].as_bool().unwrap_or(false))])).collect::<Vec<_>>(),
+        "srcset": rows("srcset").iter().map(|x| r::srcset(&val(&x[0]))).collect::<Vec<_>>(),
+        "style": rows("style").iter().map(|x| r::style(&val(&x[0]))).collect::<Vec<_>>(),
+        "css": rows("css").iter().map(|x| r::css_value(&val(&x[0]))).collect::<Vec<_>>(),
+        "names": rows("names").iter().map(|x| r::is_safe_attr_name(&txt(&x[0]))).collect::<Vec<_>>(),
+        "attrs": rows("attrs").iter().map(|x| serde_json::to_value(r::attr_value(&txt(&x[0]), &val(&x[1]))).expect("value")).collect::<Vec<_>>(),
+        "entities": r::decode_entities(&a[2]),
+    });
+    println!("{out}");
+}
+`;
+
 const ports: Record<string, { missing: () => string | null; run: (tmp: string) => string }> = {
   php: {
     missing: () => (ok("php", ["-v"]) ? null : "php not found"),
@@ -112,6 +134,22 @@ const ports: Record<string, { missing: () => string | null; run: (tmp: string) =
     run: (tmp) => {
       writeFileSync(path.join(tmp, "probe.py"), py);
       return execFileSync(PY, [path.join(tmp, "probe.py"), path.join(RT, "jinja2/assets/py"), VECTORS, ENT], { encoding: "utf8" });
+    },
+  },
+  rust: {
+    missing: () => (ok("cargo", ["--version"]) ? null : "cargo not found"),
+    run: (tmp) => {
+      // the og_* runtime of the MiniJinja organisms (an extension of the kit crate) in a stand-in crate: cn_merge of the kit, no assets
+      mkdirSync(path.join(tmp, "src/ext/compose"), { recursive: true });
+      cpSync(path.join(RT, "minijinja/assets/rs/organisms"), path.join(tmp, "src/ext/organisms"), { recursive: true });
+      cpSync(path.join(ROOT, "src/assets/minijinja/compose.rs"), path.join(tmp, "src/ext/compose/mod.rs"));
+      cpSync(path.resolve(ROOT, "../kit/minijinja/src/src/cn_merge.rs"), path.join(tmp, "src/cn_merge.rs"));
+      writeFileSync(path.join(tmp, "src/lib.rs"), "pub mod cn_merge;\npub fn asset(_: &str) -> Option<&'static str> { None }\npub mod ext { pub mod compose; pub mod organisms; }\n");
+      mkdirSync(path.join(tmp, "src/bin"));
+      writeFileSync(path.join(tmp, "src/bin/probe.rs"), rs);
+      writeFileSync(path.join(tmp, "Cargo.toml"), `[package]\nname = "probe"\nversion = "0.0.0"\nedition = "2021"\npublish = false\n\n[workspace]\n\n[dependencies]\nminijinja = { version = "2.24", default-features = false, features = ["builtins", "macros", "multi_template", "serde", "std_collections", "preserve_order"] }\nserde_json = "1"\n`);
+      const env = { ...process.env, CARGO_TARGET_DIR: path.join(tmpdir(), "safety-rust-target") };
+      return execFileSync("cargo", ["run", "--quiet", "--bin", "probe", "--", VECTORS, ENT], { cwd: tmp, encoding: "utf8", env, stdio: ["ignore", "pipe", "inherit"] });
     },
   },
   go: {

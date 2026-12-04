@@ -1,0 +1,6 @@
+{
+  "name": "@codegen-x/kit-minijinja",
+  "private": true,
+  "version": "0.0.0",
+  "description": "UI8Kit 3 primitives for MiniJinja (the Rust crate ui8kit_minijinja in src/), installed by the ui8kit CLI from @ui8kit/registry 3.6.1. Do not edit: bun run kit:check (ui8kit check) fails on any change."
+}

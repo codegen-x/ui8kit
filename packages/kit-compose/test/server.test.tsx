@@ -1,5 +1,5 @@
-// DOM parity of every composition: React SSR = real Jinja2 = real Twig = real Latte = real templ (go run), same cases as the JS suite.
-// Without a toolchain (python3 + jinja2, php + test/server/vendor, go) that runtime is skipped with a message;
+// DOM parity of every composition: React SSR = real Jinja2 = real MiniJinja (cargo) = real Twig = real Latte = real templ (go run), same cases as the JS suite.
+// Without a toolchain (python3 + jinja2, cargo, php + test/server/vendor, go) that runtime is skipped with a message;
 // UI8KIT_REQUIRE_ALL_RUNTIMES=1 (CI) makes a missing toolchain a failure. Output is trimmed: the kit Twig templates end with a newline (the primitive alone renders it too).
 import { test, expect, describe } from "bun:test";
 import { createElement } from "react";
@@ -14,6 +14,7 @@ import { pascal } from "../src/server";
 import * as R from "../react/src/compose";
 import { ariaInvalidOf, cases, impliedWant, isLeaf, names, norm, MANUAL_CASES } from "./shared";
 import { MANUAL } from "../src/manual";
+import { minijinjaRun, SERVER } from "./render-all";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const KIT = path.resolve(ROOT, "../kit");
@@ -76,6 +77,10 @@ const PY = process.env.PYTHON ?? (existsSync(VENV_PY) ? VENV_PY : "python3");
 suite("jinja2", ok(PY, ["-c", "import jinja2"]) ? null : `${PY} with Jinja2 not found (pip install jinja2)`, () =>
   json(PY, [path.join(ROOT, "test/server/render.py"), path.join(KIT, "jinja2/src"), path.join(ROOT, "jinja2/src")],
     all.map((k) => ({ template: `compose/${kebab(k.name)}.html.j2`, p: split(k, pascal), children: k.leaf ? "" : "Content" }))));
+
+// MiniJinja's HTML escape also writes "/" as the character reference &#x2f; (the same DOM; this suite compares strings)
+suite("minijinja", SERVER.minijinja.missing(), () =>
+  minijinjaRun(all.map((k) => ({ template: `compose/${kebab(k.name)}.html`, p: split(k, pascal), children: k.leaf ? "" : "Content", markup: true }))).map((h) => h.replaceAll("&#x2f;", "/")));
 
 const php = ok("php", ["-v"]) && existsSync(path.join(ROOT, "test/server/vendor/autoload.php")) ? null : "php or test/server/vendor missing (composer install -d packages/kit-compose/test/server)";
 for (const [rt, ext] of [["twig", ".html.twig"], ["latte", ".latte"]] as const)

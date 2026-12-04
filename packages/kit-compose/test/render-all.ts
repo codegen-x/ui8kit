@@ -1,6 +1,6 @@
 // Renders organism cases on every runtime, for the parity, fuzz and generator-safety suites: React (the reference), Svelte, Vue
-// and Solid in process (the SSR loaders of ssr.ts), Jinja2, Twig, Latte and templ by their real engines (test/server harnesses,
-// a scratch Go module for templ). `overrides` (generated file -> contents, as serverOrganismFiles keys them) render a changed
+// and Solid in process (the SSR loaders of ssr.ts), Jinja2, MiniJinja, Twig, Latte and templ by their real engines (test/server
+// harnesses, a scratch cargo workspace for MiniJinja, a scratch Go module for templ). `overrides` (generated file -> contents, as serverOrganismFiles keys them) render a changed
 // generation from a scratch copy of the runtime's sources. Without a toolchain `missing` names it.
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -78,12 +78,76 @@ function templRender(cases: Case[], overrides?: Map<string, string>): string[] {
   }
 }
 
+/** a scratch cargo workspace: the installed kit crate (packages/kit/minijinja/src) with kit-compose/minijinja/src laid over it (blocks/,
+ *  compose/, icons/, the src/ext/{compose,organisms} extensions) + a bin over stdin; the target dir is kept between runs */
+const MJ_MAIN = `use std::io::Read;
+
+fn main() {
+    // the organisms nest deep (include in include): a big stack, as a server thread would get for one render
+    let worker = std::thread::Builder::new().stack_size(256 << 20).spawn(run).expect("thread");
+    worker.join().expect("render thread");
+}
+
+fn run() {
+    let mut src = String::new();
+    std::io::stdin().read_to_string(&mut src).expect("stdin");
+    let reqs: Vec<serde_json::Value> = serde_json::from_str(&src).expect("json");
+    let mut env = minijinja::Environment::new();
+    env.set_undefined_behavior(minijinja::UndefinedBehavior::Chainable);
+    ui8kit_minijinja::register(&mut env);
+    let out: Vec<String> = reqs
+        .iter()
+        .map(|r| {
+            let name = r["template"].as_str().unwrap_or("");
+            let p = minijinja::Value::from_serialize(r.get("p").filter(|p| !p.is_null()).cloned().unwrap_or(serde_json::json!({})));
+            // "markup": true gives children as trusted markup (Markup in Jinja2), else a plain string (escaped where printed)
+            let markup = r.get("markup").and_then(|m| m.as_bool()).unwrap_or(false);
+            let ctx = match r.get("children").and_then(|c| c.as_str()) {
+                Some(c) if markup => minijinja::context! { p => p, children => minijinja::Value::from_safe_string(c.to_owned()) },
+                Some(c) => minijinja::context! { p => p, children => c },
+                None => minijinja::context! { p => p },
+            };
+            match env.get_template(name).and_then(|t| t.render(ctx)) {
+                Ok(html) => html,
+                Err(e) => {
+                    let mut msg = format!("ERROR: {e}");
+                    let mut cause = std::error::Error::source(&e);
+                    while let Some(c) = cause {
+                        msg.push_str(&format!(": {c}"));
+                        cause = c.source();
+                    }
+                    msg
+                }
+            }
+        })
+        .collect();
+    println!("{}", serde_json::to_string(&out).expect("json"));
+}
+`;
+/** renders `{template, p, children?, markup?}` requests (templates by their crate path) through the MiniJinja harness */
+export function minijinjaRun(reqs: unknown[], overrides?: Map<string, string>): string[] {
+  const tmp = path.join(tmpdir(), "kit-compose-minijinja");
+  rmSync(path.join(tmp, "kit"), { recursive: true, force: true });
+  cpSync(path.join(KIT, "minijinja/src"), path.join(tmp, "kit"), { recursive: true });
+  cpSync(path.join(ROOT, "minijinja/src"), path.join(tmp, "kit"), { recursive: true });
+  for (const [rel, body] of overrides ?? []) if (rel.startsWith("minijinja/src/")) { const f = path.join(tmp, "kit", rel.slice(14)); mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, body); }
+  mkdirSync(path.join(tmp, "bin/src"), { recursive: true });
+  writeFileSync(path.join(tmp, "bin/Cargo.toml"), `[package]\nname = "render-organisms"\nversion = "0.0.0"\nedition = "2021"\npublish = false\n\n[workspace]\n\n[dependencies]\nminijinja = { version = "2.24", features = ["preserve_order"] }\nserde_json = { version = "1", features = ["preserve_order"] }\nui8kit_minijinja = { path = "../kit" }\n`);
+  writeFileSync(path.join(tmp, "bin/src/main.rs"), MJ_MAIN);
+  const env = { ...process.env, CARGO_TARGET_DIR: path.join(tmp, "target") };
+  execFileSync("cargo", ["build", "--release", "--quiet"], { cwd: path.join(tmp, "bin"), env, stdio: ["ignore", "ignore", "inherit"] });
+  return json(path.join(tmp, "target/release/render-organisms"), [], reqs);
+}
+const minijinjaRender = (cases: Case[], overrides?: Map<string, string>) =>
+  minijinjaRun(cases.map((c) => ({ template: `blocks/${fileName(c.organism)}.html`, p: c.props, ...(c.children === undefined ? {} : { children: c.children }) })), overrides);
+
 export const SERVER: Record<ServerOrgRuntime, { missing: () => string | null; render: (cases: Case[], overrides?: Map<string, string>) => string[] }> = {
   jinja2: {
     missing: () => (ok(PY, ["-c", "import jinja2"]) ? null : `${PY} with Jinja2 not found`),
     render: (cases, overrides) => sources("jinja2", overrides, (src) =>
       json(PY, [path.join(SRV, "render-organisms.py"), path.join(KIT, "jinja2/src"), src], cases.map((c) => ({ template: `blocks/${fileName(c.organism)}.html.j2`, p: c.props, ...(c.children === undefined ? {} : { children: c.children }) })))),
   },
+  minijinja: { missing: () => (ok("cargo", ["--version"]) && existsSync(path.join(KIT, "minijinja/src/Cargo.toml")) ? null : "cargo or packages/kit/minijinja/src missing"), render: minijinjaRender },
   twig: { missing: php, render: (cases, overrides) => phpRender("twig", ".html.twig", cases, overrides) },
   latte: { missing: php, render: (cases, overrides) => phpRender("latte", ".latte", cases, overrides) },
   templ: { missing: () => (ok("go", ["version"]) ? null : "go not found"), render: templRender },
