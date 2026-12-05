@@ -133,3 +133,5 @@ func ZoneTable(p ZoneTableProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ZoneTable", ZoneTable) }

@@ -91,3 +91,5 @@ func FeatureShowcase(p FeatureShowcaseProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureShowcase", FeatureShowcase) }

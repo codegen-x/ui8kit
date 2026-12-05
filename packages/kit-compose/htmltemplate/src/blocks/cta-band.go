@@ -101,3 +101,5 @@ func ctaBandFill1(p CtaBandProps, vTitle any, vImage any, vImageAlt any) uiutils
 		return w.Done()
 	}
 }
+
+func init() { add("CtaBand", CtaBand) }

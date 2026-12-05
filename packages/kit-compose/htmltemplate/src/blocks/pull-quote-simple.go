@@ -94,3 +94,5 @@ func PullQuoteSimple(p PullQuoteSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PullQuoteSimple", PullQuoteSimple) }

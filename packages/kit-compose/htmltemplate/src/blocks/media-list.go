@@ -90,3 +90,5 @@ func mediaListFill1(p MediaListProps, vTitle any, vLayout any, vImage any, vImag
 		return w.Done()
 	}
 }
+
+func init() { add("MediaList", MediaList) }

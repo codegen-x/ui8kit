@@ -85,3 +85,5 @@ func PricingTiers(p PricingTiersProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PricingTiers", PricingTiers) }

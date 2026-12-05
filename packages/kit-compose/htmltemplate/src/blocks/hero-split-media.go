@@ -86,3 +86,5 @@ func HeroSplitMedia(p HeroSplitMediaProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeroSplitMedia", HeroSplitMedia) }

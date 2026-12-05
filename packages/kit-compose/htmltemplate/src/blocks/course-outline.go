@@ -112,3 +112,5 @@ func CourseOutline(p CourseOutlineProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CourseOutline", CourseOutline) }

@@ -141,3 +141,5 @@ func HoursSimple(p HoursSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HoursSimple", HoursSimple) }

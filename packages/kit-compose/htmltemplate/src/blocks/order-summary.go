@@ -93,3 +93,5 @@ func OrderSummary(p OrderSummaryProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OrderSummary", OrderSummary) }

@@ -43,3 +43,5 @@ func NavLinks(p NavLinksProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("NavLinks", NavLinks) }

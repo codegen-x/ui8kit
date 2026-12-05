@@ -114,3 +114,5 @@ func aboutMeFill1(p AboutMeProps, vTitle any, vImage any, vImageAlt any) uiutils
 		return w.Done()
 	}
 }
+
+func init() { add("AboutMe", AboutMe) }

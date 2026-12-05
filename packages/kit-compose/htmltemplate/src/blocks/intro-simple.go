@@ -105,3 +105,5 @@ func IntroSimple(p IntroSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("IntroSimple", IntroSimple) }

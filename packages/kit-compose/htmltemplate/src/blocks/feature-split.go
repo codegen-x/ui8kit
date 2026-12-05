@@ -82,3 +82,5 @@ func featureSplitFill1(p FeatureSplitProps, vTitle any, vLayout any, vImage any,
 		return w.Done()
 	}
 }
+
+func init() { add("FeatureSplit", FeatureSplit) }

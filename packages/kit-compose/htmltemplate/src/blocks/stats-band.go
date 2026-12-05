@@ -73,3 +73,5 @@ func StatsBand(p StatsBandProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StatsBand", StatsBand) }

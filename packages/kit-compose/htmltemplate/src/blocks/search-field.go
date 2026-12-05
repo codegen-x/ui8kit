@@ -35,3 +35,5 @@ func SearchField(p SearchFieldProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SearchField", SearchField) }

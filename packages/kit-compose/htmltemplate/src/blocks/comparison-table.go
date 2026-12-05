@@ -118,3 +118,5 @@ func ComparisonTable(p ComparisonTableProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ComparisonTable", ComparisonTable) }

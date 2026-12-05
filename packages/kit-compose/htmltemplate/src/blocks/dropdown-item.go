@@ -57,3 +57,5 @@ func DropdownItem(p DropdownItemProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DropdownItem", DropdownItem) }

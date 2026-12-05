@@ -57,3 +57,5 @@ func MediaPosts(p MediaPostsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaPosts", MediaPosts) }

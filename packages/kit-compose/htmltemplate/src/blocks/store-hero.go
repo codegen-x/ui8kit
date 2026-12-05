@@ -138,3 +138,5 @@ func storeHeroFill1(p StoreHeroProps, vTitle any, vCard any, vImage any, vImageA
 		return w.Done()
 	}
 }
+
+func init() { add("StoreHero", StoreHero) }

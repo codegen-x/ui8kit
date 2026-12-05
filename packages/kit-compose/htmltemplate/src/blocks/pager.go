@@ -108,3 +108,5 @@ func Pager(p PagerProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Pager", Pager) }

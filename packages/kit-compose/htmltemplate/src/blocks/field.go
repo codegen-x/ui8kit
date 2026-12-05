@@ -53,3 +53,5 @@ func Field(p FieldProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Field", Field) }

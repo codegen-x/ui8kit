@@ -115,3 +115,5 @@ func VeggieBox(p VeggieBoxProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("VeggieBox", VeggieBox) }

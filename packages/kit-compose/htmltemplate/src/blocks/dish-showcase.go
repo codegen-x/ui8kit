@@ -106,3 +106,5 @@ func DishShowcase(p DishShowcaseProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DishShowcase", DishShowcase) }

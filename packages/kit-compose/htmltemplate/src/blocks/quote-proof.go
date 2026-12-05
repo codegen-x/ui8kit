@@ -41,3 +41,5 @@ func QuoteProof(p QuoteProofProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("QuoteProof", QuoteProof) }

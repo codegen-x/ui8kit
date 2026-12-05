@@ -109,3 +109,5 @@ func CtaSimple(p CtaSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CtaSimple", CtaSimple) }

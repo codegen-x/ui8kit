@@ -41,3 +41,5 @@ func WeightedTitle(p WeightedTitleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("WeightedTitle", WeightedTitle) }

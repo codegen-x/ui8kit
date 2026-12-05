@@ -58,3 +58,5 @@ func MenuRow(p MenuRowProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MenuRow", MenuRow) }

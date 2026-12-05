@@ -103,3 +103,5 @@ func GuaranteesSimple(p GuaranteesSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("GuaranteesSimple", GuaranteesSimple) }

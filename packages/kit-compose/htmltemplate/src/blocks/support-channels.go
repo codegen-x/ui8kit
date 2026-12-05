@@ -86,3 +86,5 @@ func SupportChannels(p SupportChannelsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SupportChannels", SupportChannels) }

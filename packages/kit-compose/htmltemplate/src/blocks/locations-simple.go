@@ -106,3 +106,5 @@ func LocationsSimple(p LocationsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LocationsSimple", LocationsSimple) }

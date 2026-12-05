@@ -102,3 +102,5 @@ func SplitSimple(p SplitSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SplitSimple", SplitSimple) }

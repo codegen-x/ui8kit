@@ -86,3 +86,5 @@ func MetricRow(p MetricRowProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MetricRow", MetricRow) }

@@ -35,3 +35,5 @@ func QuoteSlot(p QuoteSlotProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("QuoteSlot", QuoteSlot) }

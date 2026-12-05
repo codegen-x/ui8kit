@@ -96,3 +96,5 @@ func cartDrawerFill1(p CartDrawerProps, vDrawer any) uiutils.Slot {
 		return w.Done()
 	}
 }
+
+func init() { add("CartDrawer", CartDrawer) }

@@ -101,3 +101,5 @@ func CreditPacks(p CreditPacksProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CreditPacks", CreditPacks) }

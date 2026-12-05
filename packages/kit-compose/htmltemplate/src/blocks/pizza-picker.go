@@ -96,3 +96,5 @@ func PizzaPicker(p PizzaPickerProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PizzaPicker", PizzaPicker) }

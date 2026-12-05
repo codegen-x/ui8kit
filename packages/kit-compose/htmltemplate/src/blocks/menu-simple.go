@@ -124,3 +124,5 @@ func MenuSimple(p MenuSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MenuSimple", MenuSimple) }

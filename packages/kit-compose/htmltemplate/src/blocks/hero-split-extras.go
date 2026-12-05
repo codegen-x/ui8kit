@@ -163,3 +163,5 @@ func HeroSplitExtras(p HeroSplitExtrasProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeroSplitExtras", HeroSplitExtras) }

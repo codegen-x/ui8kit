@@ -114,3 +114,5 @@ func OrderRows(p OrderRowsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OrderRows", OrderRows) }

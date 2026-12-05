@@ -142,3 +142,5 @@ func DishCompare(p DishCompareProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DishCompare", DishCompare) }

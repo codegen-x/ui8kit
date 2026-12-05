@@ -98,3 +98,5 @@ func projectGridFill1(p ProjectGridProps, vTitle any) uiutils.Slot {
 		return w.Done()
 	}
 }
+
+func init() { add("ProjectGrid", ProjectGrid) }

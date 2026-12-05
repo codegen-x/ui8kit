@@ -112,3 +112,5 @@ func DeliverySimple(p DeliverySimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DeliverySimple", DeliverySimple) }

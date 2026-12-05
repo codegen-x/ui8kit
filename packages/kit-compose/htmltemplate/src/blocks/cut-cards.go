@@ -99,3 +99,5 @@ func CutCards(p CutCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CutCards", CutCards) }

@@ -99,3 +99,5 @@ func CartList(p CartListProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CartList", CartList) }

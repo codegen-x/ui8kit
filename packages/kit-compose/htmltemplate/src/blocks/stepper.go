@@ -121,3 +121,5 @@ func Stepper(p StepperProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Stepper", Stepper) }

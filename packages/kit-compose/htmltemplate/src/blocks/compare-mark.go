@@ -59,3 +59,5 @@ func CompareMark(p CompareMarkProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CompareMark", CompareMark) }

@@ -142,3 +142,5 @@ func CheckoutForm(p CheckoutFormProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CheckoutForm", CheckoutForm) }

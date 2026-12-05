@@ -91,3 +91,5 @@ func MeterRow(p MeterRowProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MeterRow", MeterRow) }

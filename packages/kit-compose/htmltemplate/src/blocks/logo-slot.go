@@ -36,3 +36,5 @@ func LogoSlot(p LogoSlotProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LogoSlot", LogoSlot) }

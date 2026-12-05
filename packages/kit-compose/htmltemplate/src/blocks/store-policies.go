@@ -102,3 +102,5 @@ func StorePolicies(p StorePoliciesProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StorePolicies", StorePolicies) }

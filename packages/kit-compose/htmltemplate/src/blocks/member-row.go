@@ -88,3 +88,5 @@ func MemberRow(p MemberRowProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MemberRow", MemberRow) }

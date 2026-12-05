@@ -101,3 +101,5 @@ func ProjectTiles(p ProjectTilesProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProjectTiles", ProjectTiles) }

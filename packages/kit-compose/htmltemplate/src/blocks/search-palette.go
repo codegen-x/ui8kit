@@ -37,3 +37,5 @@ func SearchPalette(p SearchPaletteProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SearchPalette", SearchPalette) }

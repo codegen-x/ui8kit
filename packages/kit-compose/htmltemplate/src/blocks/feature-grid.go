@@ -84,3 +84,5 @@ func FeatureGrid(p FeatureGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureGrid", FeatureGrid) }

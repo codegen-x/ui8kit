@@ -64,3 +64,5 @@ func PostStats(p PostStatsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostStats", PostStats) }

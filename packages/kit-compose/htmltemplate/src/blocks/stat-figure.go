@@ -53,3 +53,5 @@ func StatFigure(p StatFigureProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StatFigure", StatFigure) }

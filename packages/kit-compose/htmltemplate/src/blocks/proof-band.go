@@ -90,3 +90,5 @@ func ProofBand(p ProofBandProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProofBand", ProofBand) }

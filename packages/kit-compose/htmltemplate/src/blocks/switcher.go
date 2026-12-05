@@ -33,3 +33,5 @@ func Switcher(p SwitcherProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Switcher", Switcher) }

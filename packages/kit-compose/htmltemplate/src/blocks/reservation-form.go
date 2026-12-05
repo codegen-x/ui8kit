@@ -154,3 +154,5 @@ func ReservationForm(p ReservationFormProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ReservationForm", ReservationForm) }

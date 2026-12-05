@@ -58,3 +58,5 @@ func CtaBanner(p CtaBannerProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CtaBanner", CtaBanner) }

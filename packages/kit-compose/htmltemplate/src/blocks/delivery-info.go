@@ -126,3 +126,5 @@ func DeliveryInfo(p DeliveryInfoProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DeliveryInfo", DeliveryInfo) }

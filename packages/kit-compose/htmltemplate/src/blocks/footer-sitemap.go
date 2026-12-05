@@ -34,3 +34,5 @@ func FooterSitemap(p FooterSitemapProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterSitemap", FooterSitemap) }

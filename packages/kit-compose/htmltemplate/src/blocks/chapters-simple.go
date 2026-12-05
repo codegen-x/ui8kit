@@ -107,3 +107,5 @@ func ChaptersSimple(p ChaptersSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ChaptersSimple", ChaptersSimple) }

@@ -61,3 +61,5 @@ func Panel(p PanelProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Panel", Panel) }

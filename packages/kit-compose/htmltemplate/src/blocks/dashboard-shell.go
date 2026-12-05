@@ -82,3 +82,5 @@ func DashboardShell(p DashboardShellProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DashboardShell", DashboardShell) }

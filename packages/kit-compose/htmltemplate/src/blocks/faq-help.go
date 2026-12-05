@@ -81,3 +81,5 @@ func FaqHelp(p FaqHelpProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FaqHelp", FaqHelp) }

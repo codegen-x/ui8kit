@@ -49,3 +49,5 @@ func NumberField(p NumberFieldProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("NumberField", NumberField) }

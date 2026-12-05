@@ -74,3 +74,5 @@ func OptionChips(p OptionChipsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OptionChips", OptionChips) }

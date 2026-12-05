@@ -72,3 +72,5 @@ func LogoCloud(p LogoCloudProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LogoCloud", LogoCloud) }

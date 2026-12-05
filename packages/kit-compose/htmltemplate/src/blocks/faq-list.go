@@ -121,3 +121,5 @@ func FaqList(p FaqListProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FaqList", FaqList) }

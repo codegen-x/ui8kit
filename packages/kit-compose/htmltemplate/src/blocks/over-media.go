@@ -32,3 +32,5 @@ func OverMedia(p OverMediaProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OverMedia", OverMedia) }

@@ -29,3 +29,5 @@ func FigureBlock(p FigureBlockProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FigureBlock", FigureBlock) }

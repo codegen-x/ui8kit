@@ -94,3 +94,5 @@ func CookieBanner(p CookieBannerProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CookieBanner", CookieBanner) }

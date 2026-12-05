@@ -47,3 +47,5 @@ func ActionGroup(p ActionGroupProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ActionGroup", ActionGroup) }

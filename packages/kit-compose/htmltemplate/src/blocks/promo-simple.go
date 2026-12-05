@@ -118,3 +118,5 @@ func PromoSimple(p PromoSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PromoSimple", PromoSimple) }

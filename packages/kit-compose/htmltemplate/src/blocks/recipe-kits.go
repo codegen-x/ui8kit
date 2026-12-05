@@ -136,3 +136,5 @@ func RecipeKits(p RecipeKitsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("RecipeKits", RecipeKits) }

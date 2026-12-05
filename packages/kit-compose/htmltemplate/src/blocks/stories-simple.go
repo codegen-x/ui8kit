@@ -116,3 +116,5 @@ func StoriesSimple(p StoriesSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StoriesSimple", StoriesSimple) }

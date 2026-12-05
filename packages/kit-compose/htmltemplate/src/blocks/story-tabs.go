@@ -117,3 +117,5 @@ func storyTabsFill1(p StoryTabsProps, vTitle any, vSteps any, vActive any, vLabe
 		return w.Done()
 	}
 }
+
+func init() { add("StoryTabs", StoryTabs) }

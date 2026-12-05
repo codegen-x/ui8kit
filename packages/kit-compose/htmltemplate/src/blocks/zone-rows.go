@@ -135,3 +135,5 @@ func ZoneRows(p ZoneRowsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ZoneRows", ZoneRows) }

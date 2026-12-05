@@ -103,3 +103,5 @@ func PostGrid(p PostGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostGrid", PostGrid) }

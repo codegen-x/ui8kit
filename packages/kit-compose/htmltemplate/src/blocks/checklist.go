@@ -116,3 +116,5 @@ func Checklist(p ChecklistProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Checklist", Checklist) }

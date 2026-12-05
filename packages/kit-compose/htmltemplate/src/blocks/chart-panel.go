@@ -68,3 +68,5 @@ func ChartPanel(p ChartPanelProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ChartPanel", ChartPanel) }

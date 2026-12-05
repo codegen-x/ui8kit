@@ -70,3 +70,5 @@ func HeroPrompt(p HeroPromptProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeroPrompt", HeroPrompt) }

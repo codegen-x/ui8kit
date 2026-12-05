@@ -33,3 +33,5 @@ func Avatar(p AvatarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Avatar", Avatar) }

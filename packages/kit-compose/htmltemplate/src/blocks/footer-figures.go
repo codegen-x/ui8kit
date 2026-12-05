@@ -47,3 +47,5 @@ func FooterFigures(p FooterFiguresProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterFigures", FooterFigures) }

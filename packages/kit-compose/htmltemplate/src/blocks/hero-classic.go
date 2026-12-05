@@ -120,3 +120,5 @@ func heroClassicFill1(p HeroClassicProps, vTitle any, vMedia any, vImage any, vI
 		return w.Done()
 	}
 }
+
+func init() { add("HeroClassic", HeroClassic) }

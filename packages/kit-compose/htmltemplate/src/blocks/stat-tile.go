@@ -99,3 +99,5 @@ func StatTile(p StatTileProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StatTile", StatTile) }

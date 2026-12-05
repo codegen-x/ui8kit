@@ -53,3 +53,5 @@ func LogoRibbon(p LogoRibbonProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LogoRibbon", LogoRibbon) }

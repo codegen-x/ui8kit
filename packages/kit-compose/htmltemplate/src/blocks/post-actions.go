@@ -67,3 +67,5 @@ func PostActions(p PostActionsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostActions", PostActions) }

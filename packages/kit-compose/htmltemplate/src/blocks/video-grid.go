@@ -104,3 +104,5 @@ func VideoGrid(p VideoGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("VideoGrid", VideoGrid) }

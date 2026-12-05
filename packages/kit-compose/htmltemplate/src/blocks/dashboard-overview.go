@@ -80,3 +80,5 @@ func DashboardOverview(p DashboardOverviewProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DashboardOverview", DashboardOverview) }

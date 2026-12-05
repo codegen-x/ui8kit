@@ -54,3 +54,5 @@ func PaymentOptions(p PaymentOptionsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PaymentOptions", PaymentOptions) }

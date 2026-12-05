@@ -92,3 +92,5 @@ func UspStrip(p UspStripProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("UspStrip", UspStrip) }

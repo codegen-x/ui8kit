@@ -115,3 +115,5 @@ func GalleryHero(p GalleryHeroProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("GalleryHero", GalleryHero) }

@@ -67,3 +67,5 @@ func PageTrail(p PageTrailProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PageTrail", PageTrail) }

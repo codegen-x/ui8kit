@@ -31,3 +31,5 @@ func SidebarPanel(p SidebarPanelProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SidebarPanel", SidebarPanel) }

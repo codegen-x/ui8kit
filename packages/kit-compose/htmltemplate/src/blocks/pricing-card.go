@@ -123,3 +123,5 @@ func PricingCard(p PricingCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PricingCard", PricingCard) }

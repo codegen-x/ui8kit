@@ -57,3 +57,5 @@ func SideChecks(p SideChecksProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SideChecks", SideChecks) }

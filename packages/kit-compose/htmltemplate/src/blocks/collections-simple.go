@@ -92,3 +92,5 @@ func CollectionsSimple(p CollectionsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CollectionsSimple", CollectionsSimple) }

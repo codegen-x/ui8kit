@@ -121,3 +121,5 @@ func ShellSidebar(p ShellSidebarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ShellSidebar", ShellSidebar) }

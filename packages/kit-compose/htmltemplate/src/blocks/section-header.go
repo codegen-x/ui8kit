@@ -84,3 +84,5 @@ func SectionHeader(p SectionHeaderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SectionHeader", SectionHeader) }

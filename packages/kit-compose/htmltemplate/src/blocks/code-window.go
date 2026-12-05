@@ -63,3 +63,5 @@ func CodeWindow(p CodeWindowProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CodeWindow", CodeWindow) }

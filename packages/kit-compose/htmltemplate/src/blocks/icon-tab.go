@@ -31,3 +31,5 @@ func IconTab(p IconTabProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("IconTab", IconTab) }

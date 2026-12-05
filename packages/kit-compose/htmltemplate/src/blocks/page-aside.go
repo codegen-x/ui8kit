@@ -97,3 +97,5 @@ func PageAside(p PageAsideProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PageAside", PageAside) }

@@ -51,3 +51,5 @@ func FooterPoints(p FooterPointsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterPoints", FooterPoints) }

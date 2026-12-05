@@ -29,3 +29,5 @@ func ArticleBlock(p ArticleBlockProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ArticleBlock", ArticleBlock) }

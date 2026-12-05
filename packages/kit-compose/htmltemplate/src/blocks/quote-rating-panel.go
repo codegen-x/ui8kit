@@ -62,3 +62,5 @@ func QuoteRatingPanel(p QuoteRatingPanelProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("QuoteRatingPanel", QuoteRatingPanel) }

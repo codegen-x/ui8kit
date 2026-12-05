@@ -110,3 +110,5 @@ func CategoryNav(p CategoryNavProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CategoryNav", CategoryNav) }

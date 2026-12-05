@@ -126,3 +126,5 @@ func ContactForm(p ContactFormProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ContactForm", ContactForm) }

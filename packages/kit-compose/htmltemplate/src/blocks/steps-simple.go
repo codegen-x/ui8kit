@@ -109,3 +109,5 @@ func StepsSimple(p StepsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StepsSimple", StepsSimple) }

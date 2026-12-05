@@ -47,3 +47,5 @@ func MediaFigures(p MediaFiguresProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaFigures", MediaFigures) }

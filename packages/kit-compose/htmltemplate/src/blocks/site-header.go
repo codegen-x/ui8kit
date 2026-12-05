@@ -91,3 +91,5 @@ func SiteHeader(p SiteHeaderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SiteHeader", SiteHeader) }

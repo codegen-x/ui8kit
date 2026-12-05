@@ -83,3 +83,5 @@ func AppMain(p AppMainProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AppMain", AppMain) }

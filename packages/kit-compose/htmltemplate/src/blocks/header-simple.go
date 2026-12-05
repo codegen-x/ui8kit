@@ -95,3 +95,5 @@ func HeaderSimple(p HeaderSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeaderSimple", HeaderSimple) }

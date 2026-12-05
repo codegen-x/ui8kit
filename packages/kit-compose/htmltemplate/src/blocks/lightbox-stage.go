@@ -79,3 +79,5 @@ func LightboxStage(p LightboxStageProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LightboxStage", LightboxStage) }

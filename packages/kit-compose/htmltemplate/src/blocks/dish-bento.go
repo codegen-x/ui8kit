@@ -112,3 +112,5 @@ func DishBento(p DishBentoProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DishBento", DishBento) }

@@ -69,3 +69,5 @@ func FaqFinder(p FaqFinderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FaqFinder", FaqFinder) }

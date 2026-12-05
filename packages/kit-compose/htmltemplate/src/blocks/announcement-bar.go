@@ -88,3 +88,5 @@ func AnnouncementBar(p AnnouncementBarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AnnouncementBar", AnnouncementBar) }

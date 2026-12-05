@@ -84,3 +84,5 @@ func FigureSimple(p FigureSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FigureSimple", FigureSimple) }

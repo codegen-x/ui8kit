@@ -45,3 +45,5 @@ func FaqDisclosures(p FaqDisclosuresProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FaqDisclosures", FaqDisclosures) }

@@ -136,3 +136,5 @@ func AuthCard(p AuthCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AuthCard", AuthCard) }

@@ -87,3 +87,5 @@ func StepsList(p StepsListProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StepsList", StepsList) }

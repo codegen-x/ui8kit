@@ -121,3 +121,5 @@ func PricingSimple(p PricingSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PricingSimple", PricingSimple) }

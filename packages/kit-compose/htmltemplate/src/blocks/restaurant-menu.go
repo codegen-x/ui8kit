@@ -117,3 +117,5 @@ func RestaurantMenu(p RestaurantMenuProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("RestaurantMenu", RestaurantMenu) }

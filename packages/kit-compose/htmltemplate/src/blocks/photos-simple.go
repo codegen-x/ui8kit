@@ -84,3 +84,5 @@ func PhotosSimple(p PhotosSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PhotosSimple", PhotosSimple) }

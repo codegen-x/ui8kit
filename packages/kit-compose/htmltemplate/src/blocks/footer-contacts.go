@@ -55,3 +55,5 @@ func FooterContacts(p FooterContactsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterContacts", FooterContacts) }

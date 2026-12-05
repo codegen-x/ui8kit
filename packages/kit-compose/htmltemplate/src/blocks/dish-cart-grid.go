@@ -99,3 +99,5 @@ func DishCartGrid(p DishCartGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DishCartGrid", DishCartGrid) }

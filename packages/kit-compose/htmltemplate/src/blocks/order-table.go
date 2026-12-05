@@ -105,3 +105,5 @@ func OrderTable(p OrderTableProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OrderTable", OrderTable) }

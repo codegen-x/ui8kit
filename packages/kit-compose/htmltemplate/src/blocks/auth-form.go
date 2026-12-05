@@ -90,3 +90,5 @@ func AuthForm(p AuthFormProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AuthForm", AuthForm) }

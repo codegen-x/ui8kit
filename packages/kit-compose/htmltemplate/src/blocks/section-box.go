@@ -32,3 +32,5 @@ func SectionBox(p SectionBoxProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SectionBox", SectionBox) }

@@ -83,3 +83,5 @@ func FeatureStatRows(p FeatureStatRowsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureStatRows", FeatureStatRows) }

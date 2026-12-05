@@ -119,3 +119,5 @@ func HeroSimple(p HeroSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeroSimple", HeroSimple) }

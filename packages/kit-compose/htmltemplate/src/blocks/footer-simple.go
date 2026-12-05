@@ -100,3 +100,5 @@ func FooterSimple(p FooterSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterSimple", FooterSimple) }

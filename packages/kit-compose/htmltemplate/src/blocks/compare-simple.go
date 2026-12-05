@@ -120,3 +120,5 @@ func CompareSimple(p CompareSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CompareSimple", CompareSimple) }

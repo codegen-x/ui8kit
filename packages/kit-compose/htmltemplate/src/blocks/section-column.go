@@ -28,3 +28,5 @@ func SectionColumn(p SectionColumnProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SectionColumn", SectionColumn) }

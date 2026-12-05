@@ -91,3 +91,5 @@ func ShellTopbar(p ShellTopbarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ShellTopbar", ShellTopbar) }

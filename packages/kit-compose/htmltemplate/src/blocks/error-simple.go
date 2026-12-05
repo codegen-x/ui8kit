@@ -80,3 +80,5 @@ func ErrorSimple(p ErrorSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ErrorSimple", ErrorSimple) }

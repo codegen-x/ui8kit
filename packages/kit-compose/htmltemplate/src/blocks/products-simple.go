@@ -113,3 +113,5 @@ func ProductsSimple(p ProductsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductsSimple", ProductsSimple) }

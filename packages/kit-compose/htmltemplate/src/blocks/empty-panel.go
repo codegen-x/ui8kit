@@ -94,3 +94,5 @@ func emptyPanelFill1(p EmptyPanelProps, vCta any, vCtaHref any, vActions any) ui
 		return w.Done()
 	}
 }
+
+func init() { add("EmptyPanel", EmptyPanel) }

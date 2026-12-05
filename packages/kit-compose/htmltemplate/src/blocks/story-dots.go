@@ -32,3 +32,5 @@ func StoryDots(p StoryDotsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StoryDots", StoryDots) }

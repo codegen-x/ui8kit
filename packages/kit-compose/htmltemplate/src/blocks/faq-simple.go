@@ -93,3 +93,5 @@ func FaqSimple(p FaqSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FaqSimple", FaqSimple) }

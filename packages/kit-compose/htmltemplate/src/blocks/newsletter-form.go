@@ -85,3 +85,5 @@ func newsletterFormFill1(p NewsletterFormProps, vTitle any, vImage any, vImageAl
 		return w.Done()
 	}
 }
+
+func init() { add("NewsletterForm", NewsletterForm) }

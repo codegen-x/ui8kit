@@ -55,3 +55,5 @@ func FeaturePairs(p FeaturePairsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeaturePairs", FeaturePairs) }

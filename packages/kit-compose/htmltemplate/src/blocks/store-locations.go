@@ -137,3 +137,5 @@ func StoreLocations(p StoreLocationsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StoreLocations", StoreLocations) }

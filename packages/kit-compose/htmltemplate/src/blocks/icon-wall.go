@@ -66,3 +66,5 @@ func IconWall(p IconWallProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("IconWall", IconWall) }

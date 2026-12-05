@@ -84,3 +84,5 @@ func FeatureSticky(p FeatureStickyProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureSticky", FeatureSticky) }

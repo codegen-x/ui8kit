@@ -139,3 +139,5 @@ func PostCard(p PostCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostCard", PostCard) }

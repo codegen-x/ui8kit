@@ -41,3 +41,5 @@ func Pill(p PillProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Pill", Pill) }

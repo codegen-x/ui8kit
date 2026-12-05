@@ -167,3 +167,5 @@ func CartSummaryCard(p CartSummaryCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CartSummaryCard", CartSummaryCard) }

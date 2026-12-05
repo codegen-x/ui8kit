@@ -86,3 +86,5 @@ func postHeaderFill1(p PostHeaderProps, vPost any) uiutils.Slot {
 		return w.Done()
 	}
 }
+
+func init() { add("PostHeader", PostHeader) }

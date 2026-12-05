@@ -103,3 +103,5 @@ func SidebarNav(p SidebarNavProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SidebarNav", SidebarNav) }

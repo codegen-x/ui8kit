@@ -98,3 +98,5 @@ func WeekMenu(p WeekMenuProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("WeekMenu", WeekMenu) }

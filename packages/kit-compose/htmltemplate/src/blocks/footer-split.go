@@ -143,3 +143,5 @@ func FooterSplit(p FooterSplitProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterSplit", FooterSplit) }

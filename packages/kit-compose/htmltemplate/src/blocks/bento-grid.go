@@ -78,3 +78,5 @@ func BentoGrid(p BentoGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("BentoGrid", BentoGrid) }

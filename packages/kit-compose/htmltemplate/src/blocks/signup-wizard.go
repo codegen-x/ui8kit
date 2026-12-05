@@ -119,3 +119,5 @@ func SignupWizard(p SignupWizardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SignupWizard", SignupWizard) }

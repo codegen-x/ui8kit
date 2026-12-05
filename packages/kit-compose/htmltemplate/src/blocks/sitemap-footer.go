@@ -153,3 +153,5 @@ func SitemapFooter(p SitemapFooterProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SitemapFooter", SitemapFooter) }

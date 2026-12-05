@@ -88,3 +88,5 @@ func ChoiceLinks(p ChoiceLinksProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ChoiceLinks", ChoiceLinks) }

@@ -90,3 +90,5 @@ func AmenitiesSimple(p AmenitiesSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AmenitiesSimple", AmenitiesSimple) }

@@ -46,3 +46,5 @@ func BulkBar(p BulkBarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("BulkBar", BulkBar) }

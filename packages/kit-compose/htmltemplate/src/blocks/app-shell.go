@@ -105,3 +105,5 @@ func AppShell(p AppShellProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AppShell", AppShell) }

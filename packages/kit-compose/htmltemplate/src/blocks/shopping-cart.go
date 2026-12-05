@@ -120,3 +120,5 @@ func ShoppingCart(p ShoppingCartProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ShoppingCart", ShoppingCart) }

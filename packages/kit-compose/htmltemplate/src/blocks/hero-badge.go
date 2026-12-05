@@ -41,3 +41,5 @@ func HeroBadge(p HeroBadgeProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeroBadge", HeroBadge) }

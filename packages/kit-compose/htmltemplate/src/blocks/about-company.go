@@ -107,3 +107,5 @@ func aboutCompanyFill1(p AboutCompanyProps, vTitle any) uiutils.Slot {
 		return w.Done()
 	}
 }
+
+func init() { add("AboutCompany", AboutCompany) }

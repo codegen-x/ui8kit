@@ -156,3 +156,5 @@ func BeforeAfter(p BeforeAfterProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("BeforeAfter", BeforeAfter) }

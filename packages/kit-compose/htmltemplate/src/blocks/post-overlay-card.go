@@ -67,3 +67,5 @@ func PostOverlayCard(p PostOverlayCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostOverlayCard", PostOverlayCard) }

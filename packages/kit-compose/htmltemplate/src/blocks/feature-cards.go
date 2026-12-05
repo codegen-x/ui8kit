@@ -103,3 +103,5 @@ func FeatureCards(p FeatureCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureCards", FeatureCards) }

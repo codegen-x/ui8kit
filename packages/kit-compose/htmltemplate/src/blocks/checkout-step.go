@@ -61,3 +61,5 @@ func CheckoutStep(p CheckoutStepProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CheckoutStep", CheckoutStep) }

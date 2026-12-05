@@ -121,3 +121,5 @@ func LightboxGallery(p LightboxGalleryProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LightboxGallery", LightboxGallery) }

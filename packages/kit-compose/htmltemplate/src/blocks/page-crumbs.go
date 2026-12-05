@@ -65,3 +65,5 @@ func PageCrumbs(p PageCrumbsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PageCrumbs", PageCrumbs) }

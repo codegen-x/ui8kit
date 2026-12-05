@@ -61,3 +61,5 @@ func heroSplitFill1(p HeroSplitProps, vTitle any, vContent any, vMedia any, vIma
 		return w.Done()
 	}
 }
+
+func init() { add("HeroSplit", HeroSplit) }

@@ -111,3 +111,5 @@ func VideoModal(p VideoModalProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("VideoModal", VideoModal) }

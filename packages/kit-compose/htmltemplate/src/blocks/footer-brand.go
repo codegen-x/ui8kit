@@ -49,3 +49,5 @@ func FooterBrand(p FooterBrandProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterBrand", FooterBrand) }

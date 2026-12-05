@@ -57,3 +57,5 @@ func PageHeader(p PageHeaderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PageHeader", PageHeader) }

@@ -34,3 +34,5 @@ func Backdrop(p BackdropProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Backdrop", Backdrop) }

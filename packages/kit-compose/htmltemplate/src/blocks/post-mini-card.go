@@ -49,3 +49,5 @@ func PostMiniCard(p PostMiniCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostMiniCard", PostMiniCard) }

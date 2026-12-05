@@ -70,3 +70,5 @@ func LogosSimple(p LogosSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LogosSimple", LogosSimple) }

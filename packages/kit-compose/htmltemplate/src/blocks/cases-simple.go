@@ -122,3 +122,5 @@ func CasesSimple(p CasesSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CasesSimple", CasesSimple) }

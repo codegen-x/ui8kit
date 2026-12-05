@@ -41,3 +41,5 @@ func AddQty(p AddQtyProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AddQty", AddQty) }

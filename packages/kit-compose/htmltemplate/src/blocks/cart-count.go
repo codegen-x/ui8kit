@@ -36,3 +36,5 @@ func CartCount(p CartCountProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CartCount", CartCount) }

@@ -53,3 +53,5 @@ func LogoSidebar(p LogoSidebarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("LogoSidebar", LogoSidebar) }

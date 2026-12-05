@@ -56,3 +56,5 @@ func FeatureRows(p FeatureRowsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureRows", FeatureRows) }

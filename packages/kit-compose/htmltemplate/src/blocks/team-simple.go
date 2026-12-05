@@ -108,3 +108,5 @@ func TeamSimple(p TeamSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TeamSimple", TeamSimple) }

@@ -36,3 +36,5 @@ func Notice(p NoticeProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Notice", Notice) }

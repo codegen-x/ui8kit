@@ -70,3 +70,5 @@ func ctaProofFill1(p CtaProofProps, vTitle any, vImage any, vImageAlt any) uiuti
 		return w.Done()
 	}
 }
+
+func init() { add("CtaProof", CtaProof) }

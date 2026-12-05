@@ -65,3 +65,5 @@ func FooterLinkColumns(p FooterLinkColumnsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterLinkColumns", FooterLinkColumns) }

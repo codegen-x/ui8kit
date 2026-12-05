@@ -89,3 +89,5 @@ func postSplitFill2(p PostSplitProps, vPost any, vLayout any, vCover any) uiutil
 		return w.Done()
 	}
 }
+
+func init() { add("PostSplit", PostSplit) }

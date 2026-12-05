@@ -63,3 +63,5 @@ func MediaTopics(p MediaTopicsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaTopics", MediaTopics) }

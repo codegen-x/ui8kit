@@ -53,3 +53,5 @@ func CheckoutSubmit(p CheckoutSubmitProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CheckoutSubmit", CheckoutSubmit) }

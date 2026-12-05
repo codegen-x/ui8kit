@@ -90,3 +90,5 @@ func RatingSimple(p RatingSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("RatingSimple", RatingSimple) }

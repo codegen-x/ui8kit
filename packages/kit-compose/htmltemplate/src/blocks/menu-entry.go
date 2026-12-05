@@ -53,3 +53,5 @@ func MenuEntry(p MenuEntryProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MenuEntry", MenuEntry) }

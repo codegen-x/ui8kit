@@ -33,3 +33,5 @@ func NavBlock(p NavBlockProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("NavBlock", NavBlock) }

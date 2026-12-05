@@ -107,3 +107,5 @@ func ProfileIntro(p ProfileIntroProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProfileIntro", ProfileIntro) }

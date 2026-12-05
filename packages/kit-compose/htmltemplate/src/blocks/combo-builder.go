@@ -90,3 +90,5 @@ func ComboBuilder(p ComboBuilderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ComboBuilder", ComboBuilder) }

@@ -56,3 +56,5 @@ func NavActions(p NavActionsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("NavActions", NavActions) }

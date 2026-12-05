@@ -62,3 +62,5 @@ func SiteFooter(p SiteFooterProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SiteFooter", SiteFooter) }

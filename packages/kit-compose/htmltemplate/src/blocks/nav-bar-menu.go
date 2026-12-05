@@ -34,3 +34,5 @@ func NavBarMenu(p NavBarMenuProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("NavBarMenu", NavBarMenu) }

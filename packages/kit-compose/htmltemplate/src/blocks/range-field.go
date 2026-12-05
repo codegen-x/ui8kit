@@ -55,3 +55,5 @@ func RangeField(p RangeFieldProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("RangeField", RangeField) }

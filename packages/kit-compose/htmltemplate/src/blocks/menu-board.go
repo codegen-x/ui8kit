@@ -103,3 +103,5 @@ func MenuBoard(p MenuBoardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MenuBoard", MenuBoard) }

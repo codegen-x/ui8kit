@@ -74,3 +74,5 @@ func ProductGrid(p ProductGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductGrid", ProductGrid) }

@@ -106,3 +106,5 @@ func KanbanBoard(p KanbanBoardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("KanbanBoard", KanbanBoard) }

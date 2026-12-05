@@ -94,3 +94,5 @@ func milestoneTimelineFill1(p MilestoneTimelineProps, vTitle any, vImage any, vI
 		return w.Done()
 	}
 }
+
+func init() { add("MilestoneTimeline", MilestoneTimeline) }

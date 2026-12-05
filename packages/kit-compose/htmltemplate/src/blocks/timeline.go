@@ -73,3 +73,5 @@ func Timeline(p TimelineProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Timeline", Timeline) }

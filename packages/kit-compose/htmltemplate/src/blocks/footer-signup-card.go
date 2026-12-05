@@ -64,3 +64,5 @@ func FooterSignupCard(p FooterSignupCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterSignupCard", FooterSignupCard) }

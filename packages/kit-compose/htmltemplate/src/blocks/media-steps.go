@@ -65,3 +65,5 @@ func MediaSteps(p MediaStepsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaSteps", MediaSteps) }

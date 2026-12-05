@@ -134,3 +134,5 @@ func StatsSimple(p StatsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("StatsSimple", StatsSimple) }

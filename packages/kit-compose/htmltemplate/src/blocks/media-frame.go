@@ -51,3 +51,5 @@ func MediaFrame(p MediaFrameProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaFrame", MediaFrame) }

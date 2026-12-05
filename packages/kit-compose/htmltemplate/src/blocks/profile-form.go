@@ -135,3 +135,5 @@ func ProfileForm(p ProfileFormProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProfileForm", ProfileForm) }

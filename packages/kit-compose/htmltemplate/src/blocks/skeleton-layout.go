@@ -90,3 +90,5 @@ func SkeletonLayout(p SkeletonLayoutProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SkeletonLayout", SkeletonLayout) }

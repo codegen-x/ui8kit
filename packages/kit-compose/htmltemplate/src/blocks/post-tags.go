@@ -36,3 +36,5 @@ func PostTags(p PostTagsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostTags", PostTags) }

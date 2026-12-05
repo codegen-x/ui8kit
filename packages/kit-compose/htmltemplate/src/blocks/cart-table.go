@@ -159,3 +159,5 @@ func CartTable(p CartTableProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CartTable", CartTable) }

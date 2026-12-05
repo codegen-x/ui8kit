@@ -50,3 +50,5 @@ func CtaActions(p CtaActionsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CtaActions", CtaActions) }

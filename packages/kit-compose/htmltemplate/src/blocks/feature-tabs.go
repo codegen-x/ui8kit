@@ -89,3 +89,5 @@ func FeatureTabs(p FeatureTabsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureTabs", FeatureTabs) }

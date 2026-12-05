@@ -144,3 +144,5 @@ func MegaMenu(p MegaMenuProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MegaMenu", MegaMenu) }

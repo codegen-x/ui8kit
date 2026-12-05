@@ -79,3 +79,5 @@ func SlotGrid(p SlotGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SlotGrid", SlotGrid) }

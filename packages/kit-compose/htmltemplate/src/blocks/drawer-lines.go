@@ -111,3 +111,5 @@ func DrawerLines(p DrawerLinesProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DrawerLines", DrawerLines) }

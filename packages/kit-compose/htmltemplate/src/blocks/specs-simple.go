@@ -93,3 +93,5 @@ func SpecsSimple(p SpecsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SpecsSimple", SpecsSimple) }

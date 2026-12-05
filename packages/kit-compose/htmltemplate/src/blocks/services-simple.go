@@ -122,3 +122,5 @@ func ServicesSimple(p ServicesSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ServicesSimple", ServicesSimple) }

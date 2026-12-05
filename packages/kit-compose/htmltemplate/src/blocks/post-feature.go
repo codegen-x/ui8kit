@@ -70,3 +70,5 @@ func PostFeature(p PostFeatureProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostFeature", PostFeature) }

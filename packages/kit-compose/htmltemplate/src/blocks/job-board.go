@@ -106,3 +106,5 @@ func JobBoard(p JobBoardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("JobBoard", JobBoard) }

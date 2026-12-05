@@ -57,3 +57,5 @@ func ShellFooter(p ShellFooterProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ShellFooter", ShellFooter) }

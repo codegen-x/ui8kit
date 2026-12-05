@@ -117,3 +117,5 @@ func teamGridFill1(p TeamGridProps, vTitle any, vImage any, vImageAlt any) uiuti
 		return w.Done()
 	}
 }
+
+func init() { add("TeamGrid", TeamGrid) }

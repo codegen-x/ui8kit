@@ -126,3 +126,5 @@ func ShellContent(p ShellContentProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ShellContent", ShellContent) }

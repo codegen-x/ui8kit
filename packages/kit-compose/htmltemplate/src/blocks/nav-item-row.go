@@ -54,3 +54,5 @@ func NavItemRow(p NavItemRowProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("NavItemRow", NavItemRow) }

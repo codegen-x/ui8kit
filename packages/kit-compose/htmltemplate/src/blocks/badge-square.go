@@ -29,3 +29,5 @@ func BadgeSquare(p BadgeSquareProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("BadgeSquare", BadgeSquare) }

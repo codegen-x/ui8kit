@@ -74,3 +74,5 @@ func FaqCards(p FaqCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FaqCards", FaqCards) }

@@ -102,3 +102,5 @@ func HeroHead(p HeroHeadProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("HeroHead", HeroHead) }

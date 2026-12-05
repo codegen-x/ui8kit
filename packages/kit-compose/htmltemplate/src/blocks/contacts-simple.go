@@ -115,3 +115,5 @@ func ContactsSimple(p ContactsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ContactsSimple", ContactsSimple) }

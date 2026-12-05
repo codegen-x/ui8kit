@@ -153,3 +153,5 @@ func TemplateGrid(p TemplateGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TemplateGrid", TemplateGrid) }

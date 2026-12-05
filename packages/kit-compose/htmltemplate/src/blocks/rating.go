@@ -39,3 +39,5 @@ func Rating(p RatingProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("Rating", Rating) }

@@ -130,3 +130,5 @@ func ProductCard(p ProductCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductCard", ProductCard) }

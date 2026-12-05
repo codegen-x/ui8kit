@@ -103,3 +103,5 @@ func TimelineSimple(p TimelineSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TimelineSimple", TimelineSimple) }

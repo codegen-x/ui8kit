@@ -46,3 +46,5 @@ func FileTreeItem(p FileTreeItemProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FileTreeItem", FileTreeItem) }

@@ -88,3 +88,5 @@ func ActivityFeed(p ActivityFeedProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ActivityFeed", ActivityFeed) }

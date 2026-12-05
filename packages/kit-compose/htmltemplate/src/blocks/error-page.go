@@ -65,3 +65,5 @@ func errorPageFill1(p ErrorPageProps, vTitle any, vImage any, vImageAlt any) uiu
 		return w.Done()
 	}
 }
+
+func init() { add("ErrorPage", ErrorPage) }

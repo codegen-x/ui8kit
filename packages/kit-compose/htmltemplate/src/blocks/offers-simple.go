@@ -105,3 +105,5 @@ func OffersSimple(p OffersSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OffersSimple", OffersSimple) }

@@ -104,3 +104,5 @@ func ProductInfo(p ProductInfoProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductInfo", ProductInfo) }

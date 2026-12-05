@@ -48,3 +48,5 @@ func TopicChips(p TopicChipsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TopicChips", TopicChips) }

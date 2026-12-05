@@ -41,3 +41,5 @@ func ProductGallery(p ProductGalleryProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductGallery", ProductGallery) }

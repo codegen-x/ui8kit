@@ -62,3 +62,5 @@ func MeatCards(p MeatCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MeatCards", MeatCards) }

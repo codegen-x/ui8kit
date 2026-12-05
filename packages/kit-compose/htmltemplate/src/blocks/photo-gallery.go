@@ -131,3 +131,5 @@ func PhotoGallery(p PhotoGalleryProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PhotoGallery", PhotoGallery) }

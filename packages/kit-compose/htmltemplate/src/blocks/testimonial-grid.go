@@ -68,3 +68,5 @@ func TestimonialGrid(p TestimonialGridProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TestimonialGrid", TestimonialGrid) }

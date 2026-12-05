@@ -61,3 +61,5 @@ func BarChart(p BarChartProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("BarChart", BarChart) }

@@ -136,3 +136,5 @@ func SlotBoard(p SlotBoardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SlotBoard", SlotBoard) }

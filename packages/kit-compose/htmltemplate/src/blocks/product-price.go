@@ -59,3 +59,5 @@ func ProductPrice(p ProductPriceProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductPrice", ProductPrice) }

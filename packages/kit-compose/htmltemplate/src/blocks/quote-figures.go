@@ -45,3 +45,5 @@ func QuoteFigures(p QuoteFiguresProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("QuoteFigures", QuoteFigures) }

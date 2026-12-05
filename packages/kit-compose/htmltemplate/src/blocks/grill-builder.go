@@ -90,3 +90,5 @@ func GrillBuilder(p GrillBuilderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("GrillBuilder", GrillBuilder) }

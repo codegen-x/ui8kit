@@ -116,3 +116,5 @@ func TestimonialsSimple(p TestimonialsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TestimonialsSimple", TestimonialsSimple) }

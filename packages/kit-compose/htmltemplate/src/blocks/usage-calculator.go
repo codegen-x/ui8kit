@@ -107,3 +107,5 @@ func UsageCalculator(p UsageCalculatorProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("UsageCalculator", UsageCalculator) }

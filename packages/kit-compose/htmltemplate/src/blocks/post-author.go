@@ -96,3 +96,5 @@ func PostAuthor(p PostAuthorProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostAuthor", PostAuthor) }

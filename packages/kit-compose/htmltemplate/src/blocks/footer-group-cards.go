@@ -73,3 +73,5 @@ func FooterGroupCards(p FooterGroupCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterGroupCards", FooterGroupCards) }

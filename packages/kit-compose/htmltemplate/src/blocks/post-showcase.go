@@ -118,3 +118,5 @@ func postShowcaseFill2(p PostShowcaseProps, vTitle any, vImage any, vImageAlt an
 		return w.Done()
 	}
 }
+
+func init() { add("PostShowcase", PostShowcase) }

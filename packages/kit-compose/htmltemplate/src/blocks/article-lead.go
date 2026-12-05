@@ -103,3 +103,5 @@ func ArticleLead(p ArticleLeadProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ArticleLead", ArticleLead) }

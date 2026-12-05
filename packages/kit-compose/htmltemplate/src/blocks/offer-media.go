@@ -56,3 +56,5 @@ func OfferMedia(p OfferMediaProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("OfferMedia", OfferMedia) }

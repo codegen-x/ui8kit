@@ -82,3 +82,5 @@ func GroceryList(p GroceryListProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("GroceryList", GroceryList) }

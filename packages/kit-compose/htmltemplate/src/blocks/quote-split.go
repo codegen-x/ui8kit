@@ -114,3 +114,5 @@ func quoteSplitFill1(p QuoteSplitProps, vTitle any, vLabels any, vExtras any, vL
 		return w.Done()
 	}
 }
+
+func init() { add("QuoteSplit", QuoteSplit) }

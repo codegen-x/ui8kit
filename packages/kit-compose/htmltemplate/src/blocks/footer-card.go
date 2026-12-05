@@ -92,3 +92,5 @@ func FooterCard(p FooterCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterCard", FooterCard) }

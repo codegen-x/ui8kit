@@ -110,3 +110,5 @@ func ArticleBody(p ArticleBodyProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ArticleBody", ArticleBody) }

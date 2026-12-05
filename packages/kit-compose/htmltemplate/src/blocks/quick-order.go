@@ -103,3 +103,5 @@ func QuickOrder(p QuickOrderProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("QuickOrder", QuickOrder) }

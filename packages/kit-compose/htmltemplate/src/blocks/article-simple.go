@@ -93,3 +93,5 @@ func ArticleSimple(p ArticleSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ArticleSimple", ArticleSimple) }

@@ -41,3 +41,5 @@ func TableToolbar(p TableToolbarProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TableToolbar", TableToolbar) }

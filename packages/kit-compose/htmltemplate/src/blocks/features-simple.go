@@ -107,3 +107,5 @@ func FeaturesSimple(p FeaturesSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeaturesSimple", FeaturesSimple) }

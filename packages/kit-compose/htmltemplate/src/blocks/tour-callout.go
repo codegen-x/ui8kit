@@ -89,3 +89,5 @@ func TourCallout(p TourCalloutProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("TourCallout", TourCallout) }

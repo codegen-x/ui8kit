@@ -109,3 +109,5 @@ func EventIntro(p EventIntroProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("EventIntro", EventIntro) }

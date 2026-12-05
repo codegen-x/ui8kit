@@ -90,3 +90,5 @@ func ReviewList(p ReviewListProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ReviewList", ReviewList) }

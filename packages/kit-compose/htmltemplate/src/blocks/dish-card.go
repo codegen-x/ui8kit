@@ -120,3 +120,5 @@ func DishCard(p DishCardProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DishCard", DishCard) }

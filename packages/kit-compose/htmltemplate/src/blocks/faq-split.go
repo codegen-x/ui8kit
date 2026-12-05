@@ -137,3 +137,5 @@ func faqSplitFill4(p FaqSplitProps, vTitle any, vImage any, vImageAlt any) uiuti
 		return w.Done()
 	}
 }
+
+func init() { add("FaqSplit", FaqSplit) }

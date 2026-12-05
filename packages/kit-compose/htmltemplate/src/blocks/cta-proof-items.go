@@ -172,3 +172,5 @@ func CtaProofItems(p CtaProofItemsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("CtaProofItems", CtaProofItems) }

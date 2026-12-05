@@ -99,3 +99,5 @@ func PurchaseSimple(p PurchaseSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PurchaseSimple", PurchaseSimple) }

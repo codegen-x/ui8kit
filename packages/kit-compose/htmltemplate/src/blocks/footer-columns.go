@@ -63,3 +63,5 @@ func FooterColumns(p FooterColumnsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FooterColumns", FooterColumns) }

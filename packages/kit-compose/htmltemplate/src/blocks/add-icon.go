@@ -31,3 +31,5 @@ func AddIcon(p AddIconProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AddIcon", AddIcon) }

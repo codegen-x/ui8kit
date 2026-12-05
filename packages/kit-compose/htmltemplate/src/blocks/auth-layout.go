@@ -93,3 +93,5 @@ func AuthLayout(p AuthLayoutProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("AuthLayout", AuthLayout) }

@@ -110,3 +110,5 @@ func SectionFrame(p SectionFrameProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SectionFrame", SectionFrame) }

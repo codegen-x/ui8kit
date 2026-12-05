@@ -46,3 +46,5 @@ func PageIntro(p PageIntroProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PageIntro", PageIntro) }

@@ -115,3 +115,5 @@ func ProductReviews(p ProductReviewsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("ProductReviews", ProductReviews) }

@@ -53,3 +53,5 @@ func MediaReview(p MediaReviewProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaReview", MediaReview) }

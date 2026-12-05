@@ -131,3 +131,5 @@ func productDetailFill1(p ProductDetailProps, vProduct any, vThumbs any) uiutils
 		return w.Done()
 	}
 }
+
+func init() { add("ProductDetail", ProductDetail) }

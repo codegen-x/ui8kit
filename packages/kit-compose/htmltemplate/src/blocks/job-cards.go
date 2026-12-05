@@ -213,3 +213,5 @@ func JobCards(p JobCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("JobCards", JobCards) }

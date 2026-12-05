@@ -54,3 +54,5 @@ func EmptyState(p EmptyStateProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("EmptyState", EmptyState) }

@@ -60,3 +60,5 @@ func FeatureMetricCards(p FeatureMetricCardsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("FeatureMetricCards", FeatureMetricCards) }

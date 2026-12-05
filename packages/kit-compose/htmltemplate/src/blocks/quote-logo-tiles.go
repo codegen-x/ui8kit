@@ -42,3 +42,5 @@ func QuoteLogoTiles(p QuoteLogoTilesProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("QuoteLogoTiles", QuoteLogoTiles) }

@@ -93,3 +93,5 @@ func PostOutline(p PostOutlineProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PostOutline", PostOutline) }

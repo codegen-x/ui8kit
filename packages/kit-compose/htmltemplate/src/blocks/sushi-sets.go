@@ -99,3 +99,5 @@ func SushiSets(p SushiSetsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("SushiSets", SushiSets) }

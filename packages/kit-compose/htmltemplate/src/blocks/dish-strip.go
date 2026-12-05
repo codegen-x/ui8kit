@@ -82,3 +82,5 @@ func DishStrip(p DishStripProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("DishStrip", DishStrip) }

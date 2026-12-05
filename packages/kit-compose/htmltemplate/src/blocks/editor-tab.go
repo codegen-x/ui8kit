@@ -53,3 +53,5 @@ func EditorTab(p EditorTabProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("EditorTab", EditorTab) }

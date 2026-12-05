@@ -127,3 +127,5 @@ func RoomsSimple(p RoomsSimpleProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("RoomsSimple", RoomsSimple) }

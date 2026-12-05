@@ -91,3 +91,5 @@ func featureAccordionFill1(p FeatureAccordionProps, vTitle any, vImage any, vIma
 		return w.Done()
 	}
 }
+
+func init() { add("FeatureAccordion", FeatureAccordion) }

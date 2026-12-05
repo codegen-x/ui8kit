@@ -48,3 +48,5 @@ func MenuSectionNav(p MenuSectionNavProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MenuSectionNav", MenuSectionNav) }

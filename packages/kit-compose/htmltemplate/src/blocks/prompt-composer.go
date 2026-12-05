@@ -86,3 +86,5 @@ func PromptComposer(p PromptComposerProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("PromptComposer", PromptComposer) }

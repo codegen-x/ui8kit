@@ -74,3 +74,5 @@ func MediaContacts(p MediaContactsProps) (template.HTML, error) {
 	}
 	return w.Done()
 }
+
+func init() { add("MediaContacts", MediaContacts) }
