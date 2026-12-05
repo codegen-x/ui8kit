@@ -19,6 +19,6 @@
   },
   "registry": "@ui8kit",
   "registryUrl": "https://unpkg.com/@ui8kit/registry@3.6.1/r/minijinja",
-  "registryVersion": "3.6.1",
+  "registryVersion": "3.7.0",
   "importStyle": "alias"
 }

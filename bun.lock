@@ -7,7 +7,7 @@
       "devDependencies": {
         "@types/bun": "^1.4.2",
         "html-validate": "^11.16.2",
-        "ui8kit": "3.6.1",
+        "ui8kit": "3.7.0",
         "ui8px": "^0.3.0",
       },
     },
@@ -990,7 +990,7 @@
 
     "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
-    "ui8kit": ["ui8kit@3.6.1", "", { "dependencies": { "commander": "^11.1.0", "prompts": "^2.4.2", "zod": "^3.22.4" }, "bin": { "ui8kit": "dist/index.js" } }, "sha512-z4URA0WNPV/imb67hC15xq58ebQXWRAx3tKnzHb2rWEus+3D6kfUIVkSjdP+xVOik/cjqSiN6R9PdCev9rCTjQ=="],
+    "ui8kit": ["ui8kit@3.7.0", "", { "dependencies": { "commander": "^11.1.0", "prompts": "^2.4.2", "zod": "^3.22.4" }, "bin": { "ui8kit": "dist/index.js" } }, "sha512-FYHvxPa1D/4NUaOsnQBD5gumVhAU34AQSzwmm0TXU5uwkkn6sHLfFMkjEgk8JSNO0Q+L9dqfi/zWaXlUGTz83Q=="],
 
     "ui8px": ["ui8px@0.3.0", "", { "bin": { "ui8px": "dist/index.js" } }, "sha512-y39zfyXLPFpMWHcX42hTYqxKAT0Oybko2Vy/4CjkvWTVoyFIBtV8tdSFd5Ipg+x9FkdLxXI0W4mik3Zds63b+g=="],
 
