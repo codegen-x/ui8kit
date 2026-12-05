@@ -1,5 +1,5 @@
 // Renders organism cases on every runtime, for the parity, fuzz and generator-safety suites: React (the reference), Svelte, Vue
-// and Solid in process (the SSR loaders of ssr.ts), Jinja2, MiniJinja, Twig, Latte and templ by their real engines (test/server
+// and Solid in process (the SSR loaders of ssr.ts), Jinja2, MiniJinja, Twig, Latte, templ and Go html/template by their real engines (test/server
 // harnesses, a scratch cargo workspace for MiniJinja, a scratch Go module for templ). `overrides` (generated file -> contents, as serverOrganismFiles keys them) render a changed
 // generation from a scratch copy of the runtime's sources. Without a toolchain `missing` names it.
 import { createElement, type ComponentType } from "react";
@@ -9,7 +9,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } fro
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileName, tierDir } from "../../compose-gen";
-import { TEMPL_MODULE, type ServerOrgRuntime } from "../src/server-organisms";
+import { HTMLTEMPLATE_MODULE, TEMPL_MODULE, type ServerOrgRuntime } from "../src/server-organisms";
 import type { OrganismSpec } from "../../compose-gen/screens/src/index";
 import { installSsrPlugin } from "./ssr";
 
@@ -76,6 +76,40 @@ function templRender(cases: Case[], overrides?: Map<string, string>): string[] {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+}
+
+/** a scratch Go module for html/template: kit module (packages/kit/htmltemplate/src) + kit-compose module + a main over the organisms */
+export function htmlTemplateModule<T>(overrides: Map<string, string> | undefined, main: string, f: (tmp: string, env: NodeJS.ProcessEnv) => T): T {
+  const tmp = mkdtempSync(path.join(tmpdir(), "kit-compose-htmltemplate-"));
+  try {
+    cpSync(path.join(KIT, "htmltemplate/src/ui"), path.join(tmp, "kitmod/ui"), { recursive: true });
+    cpSync(path.join(KIT, "htmltemplate/src/utils"), path.join(tmp, "kitmod/utils"), { recursive: true });
+    cpSync(path.join(ROOT, "htmltemplate/kitmod/go.mod"), path.join(tmp, "kitmod/go.mod"));
+    cpSync(path.join(ROOT, "htmltemplate/go.mod"), path.join(tmp, "go.mod"));
+    cpSync(path.join(ROOT, "htmltemplate/src"), path.join(tmp, "src"), { recursive: true });
+    for (const [rel, body] of overrides ?? []) if (rel.startsWith("htmltemplate/src/")) writeFileSync(path.join(tmp, rel.slice(13)), body);
+    mkdirSync(path.join(tmp, "cmd"));
+    writeFileSync(path.join(tmp, "cmd/main.go"), main);
+    const env = { ...process.env, GOFLAGS: "-mod=mod" };
+    execFileSync("go", ["vet", "./..."], { cwd: tmp, env, stdio: ["ignore", "ignore", "inherit"] });
+    return f(tmp, env);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+function htmlTemplateRender(cases: Case[], overrides?: Map<string, string>): string[] {
+  const names = [...new Set(cases.map((c) => c.organism))].sort();
+  const main = [`package main`, ``, `import (`, `\t"bufio"`, `\t"encoding/json"`, `\t"fmt"`, `\t"html/template"`, `\t"os"`, ``, `\t"${HTMLTEMPLATE_MODULE}/src/blocks"`, `)`, ``,
+    `type request struct {\n\tName     string          \`json:"name"\`\n\tProps    json.RawMessage \`json:"props"\`\n\tChildren *string         \`json:"children"\`\n}`, ``,
+    `func render(name string, props []byte, children template.HTML) (template.HTML, error) {`, `\tswitch name {`,
+    ...names.flatMap((n) => [`\tcase ${JSON.stringify(n)}:`, `\t\tvar p blocks.${n}Props`, `\t\tif err := json.Unmarshal(props, &p); err != nil {`, `\t\t\treturn "", err`, `\t\t}`, `\t\tp.Children = children`, `\t\treturn blocks.${n}(p)`]),
+    `\t}`, `\treturn "", fmt.Errorf("unknown organism %s", name)`, `}`, ``,
+    `func main() {`, `\tvar reqs []request`, `\tif err := json.NewDecoder(bufio.NewReader(os.Stdin)).Decode(&reqs); err != nil {`, `\t\tpanic(err)`, `\t}`,
+    `\tout := make([]string, len(reqs))`, `\tfor i, r := range reqs {`, `\t\tvar children template.HTML`, `\t\tif r.Children != nil {`, `\t\t\tchildren = template.HTML(template.HTMLEscapeString(*r.Children))`, `\t\t}`,
+    `\t\th, err := render(r.Name, r.Props, children)`, `\t\tif err != nil {`, `\t\t\tout[i] = "ERROR: " + err.Error()`, `\t\t\tcontinue`, `\t\t}`, `\t\tout[i] = string(h)`, `\t}`,
+    `\t_ = json.NewEncoder(os.Stdout).Encode(out)`, `}`, ``].join("\n");
+  return htmlTemplateModule(overrides, main, (tmp, env) => json("go", ["run", "./cmd"], cases.map((c) => ({ name: c.organism, props: c.props, ...(c.children === undefined ? {} : { children: c.children }) })), tmp, env));
 }
 
 /** a scratch cargo workspace: the installed kit crate (packages/kit/minijinja/src) with kit-compose/minijinja/src laid over it (blocks/,
@@ -187,6 +221,7 @@ export const SERVER: Record<ServerOrgRuntime, { missing: () => string | null; re
   twig: { missing: php, render: (cases, overrides) => phpRender("twig", ".html.twig", cases, overrides) },
   latte: { missing: php, render: (cases, overrides) => phpRender("latte", ".latte", cases, overrides) },
   templ: { missing: () => (ok("go", ["version"]) ? null : "go not found"), render: templRender },
+  htmltemplate: { missing: () => (ok("go", ["version"]) ? null : "go not found"), render: htmlTemplateRender },
 };
 
 export const JS_RT = ["react", "svelte", "vue", "solid"] as const;

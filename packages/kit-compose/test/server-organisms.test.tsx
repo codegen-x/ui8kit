@@ -11,7 +11,7 @@ import { blockCases, normalizeHtml } from "../../compose-gen";
 import { loadOrganisms } from "../src/organisms";
 import { serverOrganismFiles, SERVER_ORG_RT } from "../src/server-organisms";
 import { checkHtml } from "../../ui-gates/src/html.mjs";
-import { norm as tokens } from "./shared";
+import { goUrlNormalized, norm as tokens } from "./shared";
 import { quiet, REQUIRED, ROOT, SERVER } from "./render-all";
 import * as R from "../react/src/organisms";
 
@@ -54,7 +54,9 @@ for (const rt of SERVER_ORG_RT.filter((r) => !process.env.ORG_RT || process.env.
       cases.forEach((c, i) => {
         const got = html[i] ?? "";
         if (got.startsWith("ERROR:")) { problems.push(`${c.label}: ${got}`); return; }
-        const want = norm(react[i]!), have = norm(got);
+        // html/template percent-normalizes URL attributes (shared.ts goUrlNormalized): the same URL
+        const go = (h: string) => (rt === "htmltemplate" ? goUrlNormalized(h) : h);
+        const want = norm(go(react[i]!)), have = norm(go(got));
         if (have !== want) problems.push(`${c.label} differs:\n${firstDiff(want, have, rt)}`);
       });
       if (problems.length) console.error(`${rt}: ${problems.length} of ${cases.length} cases differ\n` + problems.slice(0, 30).join("\n"));

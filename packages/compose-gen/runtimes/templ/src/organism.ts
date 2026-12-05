@@ -26,11 +26,11 @@ export interface OrgDeps {
 
 const goIdent = (name: string): string => name.replace(/[^A-Za-z0-9_]/g, "_");
 /** a local of the view: v + PascalCase (no clash with Go keywords or helpers) */
-const local = (name: string): string => `v${goIdent(name.charAt(0).toUpperCase() + name.slice(1))}`;
+export const local = (name: string): string => `v${goIdent(name.charAt(0).toUpperCase() + name.slice(1))}`;
 /** an exported Go field of a prop: title -> Title */
 export const field = (name: string): string => (name === "className" ? "Class" : goIdent(name.charAt(0).toUpperCase() + name.slice(1)));
-const lit = (s: string): string => JSON.stringify(literalText(s)); // a Go string: templ reads Go expressions with their strings, so { } inside is text
-const pad = (lines: string[]): string[] => lines.map((l) => (l ? `\t${l}` : l));
+export const lit = (s: string): string => JSON.stringify(literalText(s)); // a Go string: templ reads Go expressions with their strings, so { } inside is text
+export const pad = (lines: string[]): string[] => lines.map((l) => (l ? `\t${l}` : l));
 
 /** the heads of the references in a subtree (event handlers left out) */
 export function refHeads(x: unknown, out = new Set<string>()): Set<string> {
@@ -43,7 +43,7 @@ export function refHeads(x: unknown, out = new Set<string>()): Set<string> {
   return out;
 }
 
-interface Ctx {
+export interface Ctx {
   org: OrganismSpec;
   deps: OrgDeps;
   /** names in scope -> Go code (locals, loop variables, slot arguments) */
@@ -57,7 +57,7 @@ interface Ctx {
   inFill: boolean;
 }
 
-const constVar = (org: OrganismSpec, name: string): string => `${org.name.charAt(0).toLowerCase()}${org.name.slice(1)}${pascalCase(name.toLowerCase().replace(/_/g, "-"))}`;
+export const constVar = (org: OrganismSpec, name: string): string => `${org.name.charAt(0).toLowerCase()}${org.name.slice(1)}${pascalCase(name.toLowerCase().replace(/_/g, "-"))}`;
 export const recipeVar = (file: string): string => `recipe${pascalCase(file)}`;
 export const presetVar = (name: string): string => `preset${pascalCase(name)}`;
 
@@ -145,7 +145,7 @@ export function printGo(v: Value, c: Ctx): string {
   throw new Error(`${c.org.name}: op ${v.op} has no Go form`);
 }
 
-const cond = (v: Value, c: Ctx): string => {
+export const cond = (v: Value, c: Ctx): string => {
   const g = printGo(v, c);
   return /^(!?uiutils\.(Eq|Lt|Gt|Le|Ge|Has)\(|!uiutils\.T\()/.test(g) && !g.includes("), uiutils") ? g : `uiutils.T(${g})`;
 };
@@ -173,14 +173,14 @@ function walk(nodes: ViewNode[], c: Ctx): string[] {
   return nodes.flatMap((n) => node(n, c));
 }
 
-function withScope<T>(c: Ctx, names: Array<[string, string]>, f: () => T): T {
+export function withScope<T>(c: Ctx, names: Array<[string, string]>, f: () => T): T {
   const prev = new Map(c.scope);
   for (const [k, v] of names) c.scope.set(k, v);
   try { return f(); } finally { c.scope = prev; }
 }
 
 /** a value for a field of a Go type (the zero-value rules of the structs) */
-function goValue(type: string, v: Value, c: Ctx): string {
+export function goValue(type: string, v: Value, c: Ctx): string {
   const g = printGo(v, c);
   switch (type) {
     case "string": return typeof v === "string" ? g : typeof v === "number" ? lit(String(v)) : `uiutils.S(${g})`;

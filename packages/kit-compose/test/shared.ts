@@ -12,9 +12,9 @@ export const isLeaf = (name: string) => VOID.has(BRICKS[name].primitive) || BRIC
 
 // Runtime artifacts dropped: Svelte hydration markers <!--[-->/<!>, img onload/onerror="this.__e=event"; Solid data-hk; Vue data-v-.
 export const norm = (html: string) =>
-  // ">" in text needs no escape (Svelte prints it raw, React as &gt;): same DOM; "<" and "&" stay strict
+  // html/template writes "+" in an attribute value as &#43; (the same DOM). ">" in text needs no escape (Svelte prints it raw, React as &gt;): same DOM; "<" and "&" stay strict
   html.replace(/&gt;/g, ">").replace(/<!--[^]*?-->/g, "").replace(/ data-hk="[^"]*"/g, "").replace(/\s*\/>/g, ">").replace(/ data-v-[a-z0-9]+(="")?/g, "").replace(/<!>/g, "").replace(/ on(load|error)="this\.__e=event"/g, "").replace(/<([a-z0-9]+)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*\/?>/g, (_, tag, attrs: string) => {
-    const list = [...attrs.matchAll(/([^\s=>]+)(?:="([^"]*)")?/g)].map(([, k, v]) => `${k}="${k === "class" ? (v ?? "").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&").split(/\s+/).filter(Boolean).join(" ") : (v ?? "").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&")}"`);
+    const list = [...attrs.matchAll(/([^\s=>]+)(?:="([^"]*)")?/g)].map(([, k, v]) => `${k}="${k === "class" ? (v ?? "").replace(/&#43;/g, "+").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&").split(/\s+/).filter(Boolean).join(" ") : (v ?? "").replace(/&#43;/g, "+").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&")}"`);
     return `<${tag}${list.sort().map((a) => " " + a).join("")}>`;
   });
 
@@ -54,3 +54,33 @@ export const MANUAL_CASES: { name: string; props: Record<string, unknown> }[] = 
 ];
 
 type OrgCase = ReturnType<typeof blockCases>["cases"][number];
+
+/** html/template percent-normalizes every URL attribute it prints (Go html/template processURLOnto with norm: alphanumerics and
+ *  !#$&*+,/:;=?@[]%-._~ stay, any other byte is %xx): the same URL to a browser, another string. Applied to a normalized html
+ *  (norm), so the html/template output compares with the React one; a no-op on html/template's own output. */
+const GO_URL_KEEP = /[A-Za-z0-9!#$&*+,/:;=?@[\]%\-._~]/;
+const GO_URL_ATTRS = new Set(["action", "archive", "background", "cite", "classid", "codebase", "data", "formaction", "href", "icon", "longdesc", "manifest", "poster", "profile", "src", "usemap", "xmlns"]);
+export function goUrlAttr(name: string): boolean {
+  let n = name.toLowerCase();
+  if (n.startsWith("data-")) n = n.slice(5);
+  else if (n.includes(":")) { if (n.startsWith("xmlns:")) return true; n = n.slice(n.indexOf(":") + 1); }
+  if (n === "srcset" || n === "style" || n.startsWith("on")) return false;
+  return GO_URL_ATTRS.has(n) || n.includes("src") || n.includes("uri") || n.includes("url");
+}
+export function goNormalizeUrl(v: string): string {
+  let out = "";
+  const bytes = new TextEncoder().encode(v);
+  const hex = (b: number | undefined) => b !== undefined && /[0-9a-fA-F]/.test(String.fromCharCode(b));
+  bytes.forEach((b, i) => {
+    const ch = String.fromCharCode(b);
+    // Go keeps a valid escape "%xx" (and encodes any other "%" as %25), url.go processURLOnto
+    const keep = b === 0x25 ? i + 2 < bytes.length && hex(bytes[i + 1]) && hex(bytes[i + 2]) : b < 0x80 && GO_URL_KEEP.test(ch);
+    out += keep ? ch : `%${b.toString(16).padStart(2, "0")}`;
+  });
+  return out;
+}
+const unescapeAttr = (v: string) =>
+  v.replace(/&quot;/g, '"').replace(/&#x([0-9a-fA-F]+);/g, (_, h: string) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+export const goUrlNormalized = (html: string): string =>
+  html.replace(/ ([^\s=>"]+)="([^"]*)"/g, (m, k: string, v: string) => (goUrlAttr(k) ? ` ${k}="${goNormalizeUrl(unescapeAttr(v)).replace(/&/g, "&amp;")}"` : m));

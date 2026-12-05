@@ -5,8 +5,9 @@ import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import type { BrickMap } from "./map";
 import { RECIPES } from "./recipes";
+import { alignFields } from "../../compose-gen/runtimes/htmltemplate/src/organism";
 
-export const SERVER_RT = ["jinja2", "twig", "latte", "templ"] as const;
+export const SERVER_RT = ["jinja2", "twig", "latte", "templ", "htmltemplate"] as const;
 const VOID = new Set(["Input", "Checkbox", "Radio", "Switch", "Separator", "Image"]);
 const DIR: Record<string, string> = { Summary: "disclosure", SelectOption: "select", SelectOptGroup: "select" };
 const dirOf = (p: string) => DIR[p] ?? p.toLowerCase();
@@ -734,6 +735,62 @@ function templPkg(kit: string, p: string): string {
   return pkg;
 }
 
+export const HT_MODULE = "github.com/codegen-x/ui8kit/packages/kit-compose/htmltemplate";
+const HT_UI = "github.com/ui8kit/codegen/generated/htmltemplate/ui";
+
+/** compose.go of templ without templ: the attributes are map[string]any, as the html/template kit takes them */
+export function htCompose(go: string): string {
+  return go.replace(/\n\n\t"github\.com\/a-h\/templ"\n\)/, "\n)").replaceAll("templ.Attributes{}", "map[string]any{}").replaceAll("templ.Attributes", "map[string]any")
+    .replace("over the installed UI8Kit 3 templ primitives (packages/kit/templ)", "over the installed UI8Kit 3 html/template primitives (packages/kit/htmltemplate)");
+}
+
+/** one composition as Go: <Name>Props (the recipe keys, As, the embedded primitive props), <name>Inner and <Name> over ui.<Primitive> */
+function htComposition(name: string, m: BrickMap, HEAD: string): string {
+  const p = m.primitive, s = spec(m), lo = name[0].toLowerCase() + name.slice(1), PT = `ui.${p}Props`;
+  const keys = alignFields(s.keys.map((k): [string, string] => [pascal(k), "string"]));
+  const fields = [...(s.tagFrom?.heading ? [...keys, `\t// As — heading level 1..6 (h1..h6), else ${s.tagFrom.fallback}`, "\tAs string"] : keys), `\t${PT}`];
+  const set: string[] = [];
+  set.push(`\tin.Class = Join(${[s.recipe ? `Rc("${s.recipe}", map[string]string{${s.keys.map((k) => `"${k}": p.${pascal(k)}`).join(", ")}})` : "", s.extra ? JSON.stringify(s.extra) : "", `p.${p}Props.Class`].filter(Boolean).join(", ")})`);
+  if (s.tag) set.push(`\tin.Tag = "${s.tag}"`);
+  else if (s.tagFrom?.heading) set.push(`\tin.Tag = Heading(p.As, "${s.tagFrom.fallback}")`);
+  else if (s.tagFrom) set.push(`\tin.Tag = Or(in.Tag, "${s.tagFrom.fallback}")`);
+  for (const [k, v] of Object.entries(s.fixedProps)) set.push(`\tin.${pascal(k)} = Or(in.${pascal(k)}, ${JSON.stringify(v)})`);
+  if (s.implies) set.push(`\tif p.${pascal(s.implies.key)} == ${JSON.stringify(s.implies.value)} {\n\t\tin.${pascal(s.implies.prop)} = Or(in.${pascal(s.implies.prop)}, ${JSON.stringify(s.implies.set)})\n\t}`);
+  if (Object.keys(s.fixedAttrs).length) set.push(`\tin.Attrs = WithAttrs(in.Attrs, map[string]string{${Object.entries(s.fixedAttrs).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(", ")}})`);
+  const what = `${name}: ${p}${m.tag ? ` <${m.tag}>` : ""}${m.recipe ? ` + recipe ${m.recipe}` : ""}`;
+  const trailAttrs = m.trail ? Object.entries(m.trail.attrs).filter(([k]) => k !== "class") : [];
+  const render = m.trail
+    ? [`\tin := ${lo}Inner(p)`, `\ttrail, err := ui.Text(ui.TextProps{Tag: "${m.trail.tag}", Class: ${JSON.stringify(m.trail.attrs.class ?? "")}${trailAttrs.length ? `, Attrs: map[string]any{${trailAttrs.map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(", ")}}` : ""}})`,
+      `\tif err != nil {`, `\t\treturn "", err`, `\t}`, `\tin.Children += trail`, `\treturn ui.${p}(in)`]
+    : [`\treturn ui.${p}(${lo}Inner(p))`];
+  return `// ${HEAD}
+
+package compose
+
+import (
+	"html/template"
+
+	"${HT_UI}"
+)
+
+// ${name}Props: ${what}.
+type ${name}Props struct {
+${fields.join("\n")}
+}
+
+func ${lo}Inner(p ${name}Props) ${PT} {
+	in := p.${p}Props
+${set.join("\n")}
+	return in
+}
+
+// ${name} renders ${p} with the composition classes.
+func ${name}(p ${name}Props) (template.HTML, error) {
+${render.join("\n")}
+}
+`;
+}
+
 export function serverFiles(items: [string, BrickMap][], kit: string, HEAD: string): Map<string, string> {
   const files = new Map<string, string>();
   const json = composeJson(items);
@@ -746,6 +803,9 @@ export function serverFiles(items: [string, BrickMap][], kit: string, HEAD: stri
   const merged = [...new Set(items.filter(([, m]) => m.recipe && existsSync(path.join(kit, "templ/src/ui", dirOf(m.primitive), `${dirOf(m.primitive)}.variants.json`))).map(([, m]) => m.recipe as string))].sort();
   files.set("templ/src/compose/compose.go", GO(HEAD, merged));
   files.set("templ/src/compose/compose_semantic_test.go", GO_SEMANTIC_TEST(HEAD));
+  // html/template: the same compose.go without templ (attributes are map[string]any), the compositions as Go functions over ui.<Primitive>
+  files.set("htmltemplate/src/compose/compose.go", htCompose(GO(HEAD, merged)));
+  files.set("htmltemplate/src/compose/compose_semantic_test.go", GO_SEMANTIC_TEST(HEAD));
   for (const [name, m] of items) {
     const p = m.primitive, s = spec(m), leaf = VOID.has(p);
     const j2 = `ui/${dirOf(p)}/${kebab(p)}.html.j2`, tw = `ui/${dirOf(p)}/${p}.html.twig`;
@@ -800,6 +860,23 @@ ${leaf ? `\t@${pkg}.${p}(${name[0].toLowerCase() + name.slice(1)}Inner(p))` : `\
 }
 `);
   }
+  for (const [name, m] of items) files.set(`htmltemplate/src/compose/${kebab(name)}.go`, htComposition(name, m, HEAD));
+  files.set("htmltemplate/go.mod", `// ${HEAD}
+module ${HT_MODULE}
+
+go 1.26.0
+
+require github.com/ui8kit/codegen/generated/htmltemplate v0.0.0
+
+// the installed kit (packages/kit/htmltemplate/src) as a module: kitmod/ holds its go.mod and links ui/, utils/ to the kit
+replace github.com/ui8kit/codegen/generated/htmltemplate => ./kitmod
+`);
+  files.set("htmltemplate/kitmod/go.mod", `// ${HEAD}
+// The installed UI8Kit 3 html/template kit (packages/kit/htmltemplate/src, owned by the ui8kit CLI) as a Go module; ui/ and utils/ are symlinks.
+module github.com/ui8kit/codegen/generated/htmltemplate
+
+go 1.26.0
+`);
   files.set("templ/go.mod", `// ${HEAD}
 module github.com/codegen-x/ui8kit/packages/kit-compose/templ
 

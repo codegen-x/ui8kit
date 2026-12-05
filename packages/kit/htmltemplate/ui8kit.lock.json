@@ -1,0 +1,248 @@
+{
+  "lockVersion": 2,
+  "cli": "3.7.0",
+  "items": {
+    "npm:@ui8kit/registry|htmltemplate|box": {
+      "name": "box",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/box.go": "01e0bc50a1dcce4f7bea183669da7b453f79e41c1f97ba2b5c05cbcc5e862542",
+        "src/ui/box/box.html": "013fa0f80e9b704ac06f7f60cb71ee862812e9136a7f0cf61d814bc4c8e22914"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|button": {
+      "name": "button",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/button.go": "e7d64ed5272d948bd866a3224125e032caa4c4066c1a468505cf7d1a48996934",
+        "src/ui/button/button.html": "fd87307cfcefd0731061aa37e2f2a2a6a81ae474c4419075bd4bec197fa56b1e"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|checkbox": {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/checkbox.go": "b4b8d0b005184710ebb04ecc65810af925441a53b9fe82dca216bf7c809a78b5",
+        "src/ui/checkbox/checkbox.html": "ad5bc12efb2e9c1b385c573e2aa60e15eee1541fa3939f3e7637142e4234375f"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|dialog": {
+      "name": "dialog",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/dialog.go": "abfb1a0f54088694a8e6ddede0abb68bc9570aaa64b3d72f1a2a94f0bacfc36d",
+        "src/ui/dialog/dialog.html": "03e8a65c18dc137f70f71a9ed91a03798511eb32951734bdbd37aa8a2386e1af"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|disclosure": {
+      "name": "disclosure",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/disclosure.go": "f947646877928200beb3fa15f7823a5833a6b3d3860ac3f7032ee6ee169e90aa",
+        "src/ui/disclosure/disclosure.html": "700383e229d6e30eddd5cb3f7cc599a48899f6624df3b3a4ca14fbf123c4059a",
+        "src/ui/disclosure/summary.html": "1a5743187b098f1a03f1fc1310e5185ce4d264462497bb14bb717626cc4ba55f"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|form": {
+      "name": "form",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/form.go": "77afa951650d885fcf7d564cc25f6a7d73b1ba60af6f50ee72cc8a2363a6f6de",
+        "src/ui/form/form.html": "99b455b7e064f04ae73a978dc77972e659f6991d06e281b79e7c63b55e8ca05e"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|icon": {
+      "name": "icon",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/icon.go": "481749c1c53e6b2e81005805777983864feb6eb7b47d50d1b94651c24273218f",
+        "src/ui/icon/icon.html": "ceef0290dba3097fbe78d32fbfc238a180ae85b169f1a4d93e3c29364cf27750",
+        "src/ui/icon/icon.variants.json": "3411086ff914c3d68ed81fa575f1ae22b6b5202198d505de4c1abf1509d8904a"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|image": {
+      "name": "image",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/image.go": "3bd62668145aae882867abe93b3e72d5fd1c46468b0b9d332fdd30f28be78299",
+        "src/ui/image/image.html": "85657ab13f398e01f18e3cb6796cdb54d0457e4debbe2f495523b3882f4fdd16",
+        "src/ui/image/picture.html": "3db90c43cf3e440bdd4af4b28680a02e07b0a0e04235416e2d86c6a6e17c5b7c",
+        "src/ui/image/source.html": "d57f48be964c114af165c0d226f2b3555ced28685c382b75933d76fdc14ca143"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|input": {
+      "name": "input",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/input.go": "63b065185cb831c24c2e595f9d4d79042da41b1f146c39cdcaa604a04b482187",
+        "src/ui/input/input.html": "f708afbea9a1400088360a9b387d0fb3d2b2ba6dd89b5edd0ffd46b0575bcbc3"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|label": {
+      "name": "label",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/label.go": "91b341229bf62bc9f7c231c73ab50f223c5883f43199fcea80bbfb6364957f1e",
+        "src/ui/label/label.html": "28d26a8f3a432e1a868ea29e2df73297b070d259854cfb63748f03378bc295b4"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|link": {
+      "name": "link",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/link.go": "5a632efdfb20e350f8f7d05e89f0629243b16620c2a5db6181dadcabaee36cb5",
+        "src/ui/link/link.html": "ae3451e88cbb5e28cb56374b70d92b0103969c0d4d91aa41c459bd74cbf09dd4"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|meter": {
+      "name": "meter",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/meter.go": "45a5314147706a2a39312b59e3748f0cd0fea13070a3ccec40b2820261a01344",
+        "src/ui/meter/meter.html": "65eb22efe1d5bd7cd6fc7dc1f97c728d2fbb9479e33a1a756dfc31a0403b7cda"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|progress": {
+      "name": "progress",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/progress.go": "cc103f6a738d08de27d5c4b72b5ad2b86310e0db54ee9c66e812cd09834c2bfb",
+        "src/ui/progress/progress.html": "743b3f13421f5baf42beb5050efa06e5ab11acd9dbb19a15b9ec679f65d523d7"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|radio": {
+      "name": "radio",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/radio.go": "4a3debc05c38b8826a64937e26447bb424b28f05c0d46e20b528e209bfb8ca9a",
+        "src/ui/radio/radio.html": "5906f4b738339889f86138afb5f2d06bead9c802569a5e34c337d1797aacddd0"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|rules": {
+      "name": "rules",
+      "type": "registry:rules",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        ".cursor/rules/ui8kit-primitives.mdc": "60988734e9955ebf21e8654f7d1922751a846f6981309ef1c7b708ca8347b747"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|select": {
+      "name": "select",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/select.go": "9d269df15b22ae31e0667788f167ec3f41854b8a844b34ff8a41752d3698c276",
+        "src/ui/select/select-opt-group.html": "a73a2aab878193829d76c724ca53114db85b2e9d2f737dd623dadf8dd3c3bb1d",
+        "src/ui/select/select-option.html": "d8b302d171cf2f5635b869c8e8ef6b1ac5bc327781bf68fc45dbeff9dd58881f",
+        "src/ui/select/select.html": "ed06fac6721d5f8fecd8d92b2614bb94b8cd685857a712a0bab5d43a358d747a"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|separator": {
+      "name": "separator",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/separator.go": "3d8f839fe7583997d10ae74b8accdf358898e52645a1151ca07c83bb5d74a453",
+        "src/ui/separator/separator.html": "b64a1ec64a958d4450e00f0856986f38cf0d3e517aec0bafd010f9b6b6ba49ed"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|switch": {
+      "name": "switch",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/switch.go": "62ab6ee44fb5e4409f4387d73064c6e0f54a8ca02660c1c3f36f2d8d99b31645",
+        "src/ui/switch/switch.html": "d394605c2e856f89ec840ff9317cfb628d4305456007cb90fe002334a6fbf21e"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|text": {
+      "name": "text",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/text.go": "6af3bfe2bdf5d6a13d435b8c8d4b521cdb18a4a2fbe108c08d7ae8b1d6360e4e",
+        "src/ui/text/text.html": "1b52cc1be43bb1bdf669ea63eaaf532520da6008d23a3286ec05433229a58898"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|textarea": {
+      "name": "textarea",
+      "type": "registry:ui",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/textarea.go": "87042e2651a1d1f176e3bfe4335eaad23be4e2c802605da0a6f9e2d29d48e96a",
+        "src/ui/textarea/textarea.html": "62e8931e4f018cc2473f7f8742911ddc3ff70ff3b973a508a13d3f86a0df438b"
+      }
+    },
+    "npm:@ui8kit/registry|htmltemplate|utils": {
+      "name": "utils",
+      "type": "registry:utils",
+      "source": "https://cdn.jsdelivr.net/npm/@ui8kit/registry@3.7.1/r/htmltemplate",
+      "version": "3.7.1",
+      "runtime": "htmltemplate",
+      "files": {
+        "src/ui/funcs.go": "4520fcf86b4e5e9e2e8c742f9fd643127ebea17f889f36c7c684af5ac9dc4cb0",
+        "src/utils/cn_merge.go": "2761e3565f991314e133f670776bfd342eecf1da2c4b52f72f880e05d3e957b7",
+        "src/utils/expr.go": "7ba271048a998099aa7be5257b421efc6683e1502e6c08fb20d9914b9dca7fc0",
+        "src/utils/htmltemplate_attrs.go": "7fbf48b631a59de9f1db80c21bedbc8d9b045504cd5f25e77958083375e3ae99",
+        "src/utils/render.go": "b9cb1ab209ddfdc33533bb45c13442f2f445ba1bb2873b6abfb25c696ce07779",
+        "src/utils/tags.go": "6008315e81150bb75b3b907ac412f048b38d2e4e548d240733a06b83369bf66a",
+        "src/utils/utils.go": "883771cc751e601980375f2a62c3c1bcd0eb52d2c8bd86cfef4652d4b26cdd07",
+        "src/utils/variants_json.go": "0d0d1343368b25ff1a901b99c81e06908ade9babcf61fe17b6c685abfab251cd"
+      }
+    }
+  }
+}

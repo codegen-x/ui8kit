@@ -2,6 +2,8 @@
 // Lexical scan of the native syntax of each runtime (comments, <script>/<style> bodies, string literals of TS skipped):
 //   .tsx/.jsx  JSX           .svelte  markup outside <script>/<style>     .vue  inside <template>
 //   .templ     templ markup  .twig / .latte / .j2 / .jinja / .jinja2 / .html  template markup
+//   .go        Go html/template code: the markup in its string literals; and no trusted conversion (template.HTML(...),
+//              template.HTMLAttr, URL, JS, JSStr, CSS, Srcset) outside an orgutils/ folder (the helpers that build trusted markup)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
@@ -29,8 +31,10 @@ export const RAW_ALLOWED = ["svg", "br", "datalist", "output"];
 export const BOX_TAGS = ["div", "section", "article", "aside", "header", "footer", "main", "nav", "figure", "search", "ul", "ol", "li", "dl", "dt", "dd", "fieldset", "table", "thead", "tbody", "tfoot", "tr", "th", "td", "caption", "colgroup", "col"];
 export const TEXT_TAGS = ["p", "span", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "figcaption", "pre", "code", "small", "strong", "em", "time", "legend", "del", "ins"];
 
-const EXT = { ".tsx": "jsx", ".jsx": "jsx", ".svelte": "svelte", ".vue": "vue", ".templ": "templ", ".twig": "twig", ".latte": "latte", ".j2": "jinja", ".jinja": "jinja", ".jinja2": "jinja", ".html": "html" };
+const EXT = { ".tsx": "jsx", ".jsx": "jsx", ".svelte": "svelte", ".vue": "vue", ".templ": "templ", ".twig": "twig", ".latte": "latte", ".j2": "jinja", ".jinja": "jinja", ".jinja2": "jinja", ".html": "html", ".go": "go" };
 
+/** Go comments, string literals and runes, in source order */
+const GO_TOKEN = /\/\*[^]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|`[^`]*`|'(?:\\.|[^'\\\n])+'/g;
 const blank = (s) => s.replace(/[^\n]/g, " ");
 /** Keep offsets/lines, blank out what is not markup. */
 function markupOf(src, kind) {
@@ -42,6 +46,17 @@ function markupOf(src, kind) {
   if (kind === "twig" || kind === "jinja") s = s.replace(/\{#[^]*?#\}/g, blank).replace(/<!--[^]*?-->/g, blank);
   // .html is also the MiniJinja template extension: its {# comments #} are not markup
   if (kind === "html") s = s.replace(/\{#[^]*?#\}/g, blank);
+  // Go: only the contents of string literals ("…", `…`) can hold markup; code and comments are blanked
+  if (kind === "go") {
+    let out = "", at = 0;
+    for (const x of s.matchAll(GO_TOKEN)) {
+      out += blank(s.slice(at, x.index));
+      const t = x[0];
+      out += t[0] === '"' || t[0] === "`" ? " " + t.slice(1, -1) + " " : blank(t);
+      at = x.index + t.length;
+    }
+    s = out + blank(s.slice(at));
+  }
   if (kind === "latte") s = s.replace(/\{\*[^]*?\*\}/g, blank).replace(/<!--[^]*?-->/g, blank);
   return s;
 }
@@ -50,6 +65,9 @@ function markupOf(src, kind) {
 const OPEN = { jsx: /(?<=^|[\s(){}?:,=>&|[]|return)\s*<([a-z][a-z0-9-]*)(?=[\s/>])/gm, other: /<([a-z][a-z0-9-]*)(?=[\s/>])/g };
 // literal tag values only; Vue `:tag` / `v-bind:tag` and `{expr}` bindings are dynamic (checked on the rendered HTML)
 const TAG_ATTR = /(?<![:\w.-])(?:tag|Tag)\s*(?:=\s*\{?\s*|:\s*)["']([^"'{}$]+)["']/g;
+
+/** html/template conversions that mark a string as trusted (no escaping): only orgutils/ (W, Raw, TextHTML) may write them */
+const TRUSTED = /\b(template\.(?:HTML|HTMLAttr|URL|JS|JSStr|CSS|Srcset))\s*\(/g;
 
 const lineOf = (s, i) => s.slice(0, i).split("\n").length;
 
@@ -60,6 +78,10 @@ export function checkSourceText(src, file, { allow = [], allowTags = [] } = {}) 
   for (const x of m.matchAll(kind === "jsx" ? OPEN.jsx : OPEN.other)) {
     const tag = x[1], prim = PRIMITIVE_OF[tag];
     if (prim && !allowed.has(tag)) out.push({ file, line: lineOf(m, x.index + x[0].indexOf("<")), rule: "raw-html", message: `<${tag}>: use ${prim}` });
+  }
+  if (kind === "go" && !/(^|[\\/])orgutils[\\/]/.test(file)) {
+    const code = src.replace(/\/\*[^]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\\n])*"|`[^`]*`/g, blank);
+    for (const x of code.matchAll(TRUSTED)) out.push({ file, line: lineOf(code, x.index), rule: "trusted-conversion", message: `${x[1]}(...) builds trusted markup: call a primitive (ui.<Part>) or an orgutils helper` });
   }
   for (const x of src.matchAll(TAG_ATTR)) {
     const v = x[1];

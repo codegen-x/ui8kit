@@ -4,7 +4,7 @@ One source of truth for UI that has to exist in more than one runtime. The sourc
 The primitives come from **UI8Kit 3** (installed by the `ui8kit` CLI into `packages/kit/<runtime>`). Everything above them (the
 compositions, the organisms and blocks, the screens, the shared app core and the host apps) is **generated** by `packages/compose-gen`
 onto `packages/kit-compose` for eight runtimes: Svelte 5, React 19, Vue 3 and Solid (each with a host app), and the server template
-engines Go templ, Twig, Jinja2, MiniJinja (Rust) and Latte (held to DOM parity with React by the kit-compose tests with the real engines).
+engines Go templ, Go html/template, Twig, Jinja2, MiniJinja (Rust) and Latte (held to DOM parity with React by the kit-compose tests with the real engines).
 
 New here? Read **[docs/specs-guide.md](docs/specs-guide.md)**: how to author specs, run the gates and add an organism end to end.
 
@@ -48,7 +48,7 @@ Primitives come from the public UI8Kit 3 toolchain, installed by the CLI, never 
 - CLI: [ui8kit](https://www.npmjs.com/package/ui8kit) 3.2.1 ([ui8kit/cli](https://github.com/ui8kit/cli)), a root devDependency
 - data contract: [@ui8kit/contract](https://www.npmjs.com/package/@ui8kit/contract) 0.2.0 ([ui8kit/contract](https://github.com/ui8kit/contract)), used by `codex:validate`
 
-`packages/kit/<runtime>` (svelte, react, vue, solid, templ, twig, latte, jinja2, minijinja) holds the 19 primitives + slot and utils, each with
+`packages/kit/<runtime>` (svelte, react, vue, solid, templ, htmltemplate, twig, latte, jinja2, minijinja) holds the 19 primitives + slot and utils, each with
 `ui8kit.config.json` and `ui8kit.lock.json`. Install or refresh one runtime:
 
 ```
@@ -71,7 +71,7 @@ Never edit `packages/kit/**` by hand (`ui8kit check` fails).
 - Tests (`bun run test`): DOM parity of every composition between runtimes, the rendered HTML of every case through html-validate and
   axe-core (jsdom), recipes: colors only by tokens, no half steps.
 - `packages/ui-gates` (portable, no repo deps): `ui-gates source <dirs>` fails on a raw HTML tag where a primitive exists and on a Box/Text
-  `tag` outside the HTML5 allowlist (tsx/jsx, svelte, vue, templ, twig, latte, jinja2, MiniJinja .html); `ui-gates html <cases.json>` runs html-validate +
+  `tag` outside the HTML5 allowlist (tsx/jsx, svelte, vue, templ, twig, latte, jinja2, MiniJinja .html; Go .go: markup in string literals, no template.HTML(...) outside orgutils/); `ui-gates html <cases.json>` runs html-validate +
   axe-core. `bun run gates:source` is part of `bun run check`.
 - Migration status: done. Compositions and the 253 organisms on all 8 runtimes (parity with React on the 526 gallery block cases of the
   111 blocks), screens and the 4 host apps on compose-gen; magazine, discovery, panorama and taste-screens import `@codegen-x/svelte-compose`.
@@ -86,7 +86,7 @@ bun run check         # xgen-exit-guard, kit:check, compose:check (compose-gen c
                       # skins --check, codex blocks --check, rules gate
 bun run typecheck     # svelte-check / tsc / vue-tsc on the compose packages, the shared core, the hosts, magazine, discovery, panorama, taste-*
 bun run test          # bun test: kit-compose (DOM parity of 8 runtimes with real engines), ui-gates, skins, rules, compose-gen, taste-data
-                      # (templ needs Go, twig/latte PHP + composer, jinja2 Python, minijinja cargo; each skips without its toolchain, UI8KIT_REQUIRE_ALL_RUNTIMES=1 makes a skip fail)
+                      # (templ and htmltemplate need Go, twig/latte PHP + composer, jinja2 Python, minijinja cargo; each skips without its toolchain, UI8KIT_REQUIRE_ALL_RUNTIMES=1 makes a skip fail)
 bun run build:hosts   # vite build of the four host apps (every screen is a lazy chunk)
 bun run e2e           # compose-gen e2e: every screen in every built host (plans, site, themes, gallery, catalog, skins), screenshots,
                       # DOM pair test of the 4 hosts, html-validate of every state (needs build:hosts first; COMPOSE_E2E_ONLY=<screen-key>,... to filter)
@@ -113,7 +113,7 @@ holds the rules and the style groups (corners, shadows, hardcode, spacing).
 | blocks | **111** blocks, **526** variants (`packages/compose-gen/specs/blocks`) |
 | screens | **15** screen specs: plans, site, blocks gallery, catalog, skins and ten themes |
 | data | Codex collections in `packages/compose-gen/fixtures`, texts in `packages/compose-gen/content/ui/en.json` |
-| runtimes | Svelte 5, React 19, Vue 3, Solid (packages + host apps); Go templ, Twig, Jinja2, MiniJinja, Latte (template packages) |
+| runtimes | Svelte 5, React 19, Vue 3, Solid (packages + host apps); Go templ, Go html/template, Twig, Jinja2, MiniJinja, Latte (template packages) |
 
 Text is never written in a view: a text is a reference into the content dictionary (or into the `labels` an organism receives).
 Cyrillic is not allowed in any tracked file: sources, generated code, content, docs, plans and reports (`compose-gen check`, group `text`,
@@ -132,14 +132,21 @@ which scans `git ls-files`). Genuine locale files would go in `CYRILLIC_ALLOW` i
 | `packages/compose-gen/parts.ts` | the parts table read from the kit-compose map (the bridge from compositions to the specs) |
 
 The build scripts live in `packages/kit-compose/src`: `build.ts` (compositions), `organisms.ts` (JS organisms), `server-organisms.ts`
-(templ, twig, jinja2, minijinja, latte), `hosts.ts` (screens, host apps, `packages/shared/app`). Each takes `--check`. History: `docs/ui8kit3-xgen-exit.md`;
+(templ, htmltemplate, twig, jinja2, minijinja, latte), `hosts.ts` (screens, host apps, `packages/shared/app`). Each takes `--check`. History: `docs/ui8kit3-xgen-exit.md`;
 `packages/compose-gen/specs/_nonportable.json` lists what does not carry over between the runtimes and the contract that replaces it.
 
 ## Generated packages
 
 `@codegen-x/svelte-compose`, `@codegen-x/react-compose`, `@codegen-x/vue-compose` and `@codegen-x/solid-compose`
 (`packages/kit-compose/<rt>`): source only, no build step, the consumer's Vite compiles them. The template packages
-(`packages/kit-compose/{templ,twig,jinja2,minijinja,latte}`) hold the same compositions and blocks as server templates with their helpers.
+(`packages/kit-compose/{templ,htmltemplate,twig,jinja2,minijinja,latte}`) hold the same compositions and blocks as server templates with their helpers.
+Go html/template (`packages/kit/htmltemplate/src` = one package `ui`, ui8kit 3.7) has no template of its own in kit-compose: the
+compositions (`htmltemplate/src/compose/*.go`) and organisms (`htmltemplate/src/blocks/*.go`, emitter
+`packages/compose-gen/runtimes/htmltemplate/src/organism.ts`) are Go functions returning `(template.HTML, error)` that call
+`ui.<Part>`; `orgutils` = the templ og_* helpers without templ (`map[string]any` attributes) + `html.go` (the writer `W`, `Raw`,
+`TextHTML`, `Block`), the only place that converts to `template.HTML`. `blocks.Funcs()` = `ui.Funcs()` + `ui8kit_block`
+(`{{ui8kit_block "hero-simple" (ui8kit_dict "title" "Hi")}}`). Parity: URL attributes compare after Go's percent-normalization
+(`test/shared.ts` `goUrlNormalized`).
 MiniJinja (Rust, `packages/kit/minijinja/src` = the kit crate `ui8kit_minijinja`) is derived from the Jinja2 generation (`src/minijinja.ts`:
 `.html.j2` -> `.html`, the JSON data as is) with the Python helpers as Rust extensions of the kit crate: `src/src/ext/compose`
 (`src/assets/minijinja/compose.rs`) and `src/src/ext/organisms` (`packages/compose-gen/runtimes/minijinja/assets/rs/organisms`);

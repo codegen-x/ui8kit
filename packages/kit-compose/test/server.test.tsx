@@ -1,4 +1,4 @@
-// DOM parity of every composition: React SSR = real Jinja2 = real MiniJinja (cargo) = real Twig = real Latte = real templ (go run), same cases as the JS suite.
+// DOM parity of every composition: React SSR = real Jinja2 = real MiniJinja (cargo) = real Twig = real Latte = real templ (go run) = real Go html/template (go run), same cases as the JS suite.
 // Without a toolchain (python3 + jinja2, cargo, php + test/server/vendor, go) that runtime is skipped with a message;
 // UI8KIT_REQUIRE_ALL_RUNTIMES=1 (CI) makes a missing toolchain a failure. Output is trimmed: the kit Twig templates end with a newline (the primitive alone renders it too).
 import { test, expect, describe } from "bun:test";
@@ -12,9 +12,9 @@ import { BRICKS } from "../src/map";
 import { RECIPES } from "../src/recipes";
 import { pascal } from "../src/server";
 import * as R from "../react/src/compose";
-import { ariaInvalidOf, cases, impliedWant, isLeaf, names, norm, MANUAL_CASES } from "./shared";
+import { ariaInvalidOf, cases, goUrlNormalized, impliedWant, isLeaf, names, norm, MANUAL_CASES } from "./shared";
 import { MANUAL } from "../src/manual";
-import { minijinjaRun, SERVER } from "./render-all";
+import { htmlTemplateModule, minijinjaRun, SERVER } from "./render-all";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const KIT = path.resolve(ROOT, "../kit");
@@ -58,7 +58,8 @@ function suite(rt: string, available: string | null, run: () => string[]) {
       all.forEach((k, i) => {
         if (k.name !== name) return;
         const id = `${name} ${JSON.stringify(k.c)}`, got = norm((html[i] ?? "").trim());
-        expect(got, `${rt} ${id}`).toBe(react[i]);
+        // html/template percent-normalizes URL attributes (shared.ts goUrlNormalized): the same URL
+        expect(rt === "htmltemplate" ? goUrlNormalized(got) : got, `${rt} ${id}`).toBe(rt === "htmltemplate" ? goUrlNormalized(react[i]!) : react[i]);
         if (!MANUAL.includes(name) && BRICKS[name].implies) expect(ariaInvalidOf(got), `${rt} aria-invalid ${id}`).toBe(impliedWant(name, k.c));
       });
     });
@@ -156,4 +157,50 @@ ${body}
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+suite("htmltemplate", ok("go", ["version"]) ? null : "go not found", () => {
+  // a scratch Go module (kit module + kit-compose module + a generated main): one package ui, children as template.HTML
+  const lit = (k: Case) => {
+    const p = MANUAL.includes(k.name) ? (k.name === "Breadcrumb" ? "Box" : "Button") : BRICKS[k.name].primitive;
+    const props = split(k, pascal);
+    const outer: string[] = [], inner: string[] = [];
+    for (const [f, v] of Object.entries(props)) {
+      if (f === "Items") outer.push(`Items: []compose.BreadcrumbItem{${(v as Record<string, unknown>[]).map((it) => `{${Object.entries(it).map(([a, b]) => `${pascal(a)}: ${JSON.stringify(b)}`).join(", ")}}`).join(", ")}}`);
+      else if (f === "Attrs") inner.push(`Attrs: map[string]any{${Object.entries(v as Record<string, string>).map(([a, b]) => `${JSON.stringify(a)}: ${JSON.stringify(b)}`).join(", ")}}`);
+      else if (f === "Class" || f === "AriaInvalid" || (f === "Tag" && !BRICKS[k.name].tagFrom?.heading)) inner.push(`${f}: ${JSON.stringify(v)}`);
+      else outer.push(`${f}: ${JSON.stringify(v)}`);
+    }
+    if (!k.leaf) inner.push(`Children: "Content"`);
+    return `compose.${k.name}(compose.${k.name}Props{${[...outer, `${p}Props: ui.${p}Props{${inner.join(", ")}}`].join(", ")}})`;
+  };
+  const body = all.map((k, i) => `\tcase ${i}:\n\t\th, err = ${lit(k)}`).join("\n");
+  const main = `package main
+
+import (
+	"encoding/json"
+	"html/template"
+	"os"
+
+	"github.com/codegen-x/ui8kit/packages/kit-compose/htmltemplate/src/compose"
+	"github.com/ui8kit/codegen/generated/htmltemplate/ui"
+)
+
+func main() {
+	out := []string{}
+	for i := 0; i < ${all.length}; i++ {
+		var h template.HTML
+		var err error
+		switch i {
+${body}
+		}
+		if err != nil {
+			panic(err)
+		}
+		out = append(out, string(h))
+	}
+	_ = json.NewEncoder(os.Stdout).Encode(out)
+}
+`;
+  return htmlTemplateModule(undefined, main, (tmp, env) => JSON.parse(execFileSync("go", ["run", "./cmd"], { cwd: tmp, env, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "inherit"] })) as string[]);
 });

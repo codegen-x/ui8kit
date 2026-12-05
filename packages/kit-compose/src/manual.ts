@@ -1,5 +1,5 @@
 // Hand-written compositions (no single primitive): ThemeToggle, SheetTrigger, SheetClose (Button + Lucide icons in Icon),
-// Breadcrumb (Box nav/ol/li + Link / Text span). One place, 8 runtimes; recipes from variants/, icons = Lucide path data.
+// Breadcrumb (Box nav/ol/li + Link / Text span). One place, 9 runtimes; recipes from variants/, icons = Lucide path data.
 import { RECIPES } from "./recipes";
 
 const svg = (inner: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
@@ -133,6 +133,50 @@ ${ctrl ? "{%- if p['Controls'] %}{%- set a = compose_merge(a, {'aria-controls': 
 {var $a = ['data-ui8kit' => '${b.ui}', ${phpArr(b.fixed)}${Object.keys(b.fixed).length ? ", " : ""}'aria-label' => $ariaLabel !== '' ? $ariaLabel : '${b.label}', ...(${ctrl} && $controls !== '' ? ['aria-controls' => $controls] : []), ...$attrs]}
 {capture $icons}${icons((c, s) => `{include '../ui/icon/Icon.latte', size: '', label: '', class: '${c}', attrs: [], children: '${s}'}`)}{/capture}
 {include '../ui/button/Button.latte', type: 'button', ariaLabel: null, ariaControls: null, class: \\CodegenX\\Compose\\Latte\\Compose::join([\\CodegenX\\Compose\\Latte\\Compose::rc('${b.recipe}', ['variant' => $variant, 'size' => $size]), $class]), attrs: $a, children: (string) $icons}`]];
+    case "htmltemplate": {
+      const lo = name[0].toLowerCase() + name.slice(1);
+      return [[`htmltemplate/src/compose/${kebab(name)}.go`, `// ${HEAD}
+
+package compose
+
+import (
+	"html/template"
+
+	uiutils "github.com/codegen-x/ui8kit/packages/kit-compose/htmltemplate/src/orgutils"
+	"github.com/ui8kit/codegen/generated/htmltemplate/ui"
+)
+
+// ${name}Props: Button + Lucide icons (data-ui8kit="${b.ui}").
+type ${name}Props struct {
+	Variant   string
+	Size      string
+${ctrl ? "\tControls  string\n" : ""}	AriaLabel string
+	ui.ButtonProps
+}
+
+func ${lo}Inner(p ${name}Props) ui.ButtonProps {
+	in := p.ButtonProps
+	in.Type = "button"
+	in.Class = Join(Rc("${b.recipe}", map[string]string{"variant": p.Variant, "size": p.Size}), p.ButtonProps.Class)
+	fixed := map[string]string{"data-ui8kit": "${b.ui}", ${Object.entries(b.fixed).map(([k, v]) => `"${k}": "${v}", `).join("")}"aria-label": Or(p.AriaLabel, "${b.label}")}
+${ctrl ? "\tif p.Controls != \"\" {\n\t\tfixed[\"aria-controls\"] = p.Controls\n\t}\n" : ""}	in.Attrs = WithAttrs(in.Attrs, fixed)
+	return in
+}
+
+// ${name} renders the button with its Lucide icons.
+func ${name}(p ${name}Props) (template.HTML, error) {
+	in := ${lo}Inner(p)
+	w := uiutils.NewW()
+${b.icons.map(([c, i]) => `\tw.Add(ui.Icon(ui.IconProps{Class: "${c}", Children: lucide${i[0].toUpperCase()}${i.slice(1)}}))`).join("\n")}
+	icons, err := w.Done()
+	if err != nil {
+		return "", err
+	}
+	in.Children = icons
+	return ui.Button(in)
+}
+`]];
+    }
     case "templ": {
       const lo = name[0].toLowerCase() + name.slice(1);
       return [[`templ/src/compose/${kebab(name)}.templ`, `// ${HEAD}
@@ -293,6 +337,82 @@ export function Breadcrumb(props: BreadcrumbProps) {
 {capture $lis}{foreach $items as $it}{var $c = '${BC.item} ' . (($it['current'] ?? false) ? '${BC.current}' : (($it['disabled'] ?? false) ? '${BC.disabled}' : '${BC.link}'))}{var $a = ($it['current'] ?? false) ? ['aria-current' => 'page'] : []}{capture $inner}{if ($it['href'] ?? '') !== '' && !($it['disabled'] ?? false)}{include '../ui/link/Link.latte', href: $it['href'], class: $c, ariaLabel: null, attrs: $a, children: htmlspecialchars((string) ($it['label'] ?? ''), \\ENT_QUOTES)}{else}{include '../ui/text/Text.latte', tag: 'span', class: $c, attrs: $a, children: htmlspecialchars((string) ($it['label'] ?? ''), \\ENT_QUOTES)}{/if}{/capture}{include '../ui/box/Box.latte', tag: 'li', class: '${BC.li}', attrs: [], children: (string) $inner}{/foreach}{/capture}
 {capture $ol}{include '../ui/box/Box.latte', tag: 'ol', class: '${BC.ol}', attrs: [], children: (string) $lis}{/capture}
 {include '../ui/box/Box.latte', tag: 'nav', class: \\CodegenX\\Compose\\Latte\\Compose::join(['${BC.nav}', $class]), attrs: ['aria-label' => $ariaLabel !== '' ? $ariaLabel : 'Breadcrumb', ...$attrs], children: (string) $ol}`]];
+    case "htmltemplate": return [["htmltemplate/src/compose/breadcrumb.go", `// ${HEAD}
+
+package compose
+
+import (
+	"html/template"
+
+	uiutils "github.com/codegen-x/ui8kit/packages/kit-compose/htmltemplate/src/orgutils"
+	"github.com/ui8kit/codegen/generated/htmltemplate/ui"
+)
+
+// BreadcrumbItem is one step of the trail.
+type BreadcrumbItem struct {
+	Label    string
+	Href     string
+	Current  bool
+	Disabled bool
+}
+
+// BreadcrumbProps: Box nav > ol > li, Link (href, not disabled) or Text span.
+type BreadcrumbProps struct {
+	Items     []BreadcrumbItem
+	AriaLabel string
+	ui.BoxProps
+}
+
+func breadcrumbItemClass(it BreadcrumbItem) string {
+	switch {
+	case it.Current:
+		return "${BC.item} ${BC.current}"
+	case it.Disabled:
+		return "${BC.item} ${BC.disabled}"
+	}
+	return "${BC.item} ${BC.link}"
+}
+
+func breadcrumbCurrent(it BreadcrumbItem) map[string]any {
+	if it.Current {
+		return map[string]any{"aria-current": "page"}
+	}
+	return map[string]any{}
+}
+
+func breadcrumbNav(p BreadcrumbProps) ui.BoxProps {
+	in := p.BoxProps
+	in.Tag = "nav"
+	in.Class = Join("${BC.nav}", p.BoxProps.Class)
+	in.Attrs = WithAttrs(in.Attrs, map[string]string{"aria-label": Or(p.AriaLabel, "Breadcrumb")})
+	return in
+}
+
+// Breadcrumb renders the trail; aria-current="page" on the current item.
+func Breadcrumb(p BreadcrumbProps) (template.HTML, error) {
+	w := uiutils.NewW()
+	for _, it := range p.Items {
+		li := w.Child()
+		if it.Href != "" && !it.Disabled {
+			li.Add(ui.Link(ui.LinkProps{Href: it.Href, Class: breadcrumbItemClass(it), Attrs: breadcrumbCurrent(it), Children: uiutils.TextHTML(it.Label)}))
+		} else {
+			li.Add(ui.Text(ui.TextProps{Tag: "span", Class: breadcrumbItemClass(it), Attrs: breadcrumbCurrent(it), Children: uiutils.TextHTML(it.Label)}))
+		}
+		li.Close(ui.Box(ui.BoxProps{Tag: "li", Class: "${BC.li}", Children: li.Markup()}))
+	}
+	lis, err := w.Done()
+	if err != nil {
+		return "", err
+	}
+	ol, err := ui.Box(ui.BoxProps{Tag: "ol", Class: "${BC.ol}", Children: lis})
+	if err != nil {
+		return "", err
+	}
+	in := breadcrumbNav(p)
+	in.Children = ol
+	return ui.Box(in)
+}
+`]];
     case "templ": return [["templ/src/compose/breadcrumb.templ", `// ${HEAD}
 
 package compose
@@ -370,7 +490,7 @@ templ Breadcrumb(p BreadcrumbProps) {
 
 export function manualFiles(HEAD: string): Map<string, string> {
   const out = new Map<string, string>();
-  for (const rt of ["react", "svelte", "vue", "solid", "jinja2", "twig", "latte", "templ"]) {
+  for (const rt of ["react", "svelte", "vue", "solid", "jinja2", "twig", "latte", "templ", "htmltemplate"]) {
     for (const [n, b] of Object.entries(ICON_BUTTONS)) for (const [k, v] of ib(rt, n, b, HEAD)) out.set(k, v);
     for (const [k, v] of breadcrumb(rt, HEAD)) out.set(k, v);
   }
@@ -380,6 +500,17 @@ package compose
 
 // Lucide icons (lucide.dev), markup shared with every runtime (src/manual.ts).
 ${Object.entries(LUCIDE).map(([k, v]) => `const lucide${k[0].toUpperCase()}${k.slice(1)} = ${JSON.stringify(v)}`).join("\n")}
+`);
+  out.set("htmltemplate/src/compose/lucide.go", `// ${HEAD}
+
+package compose
+
+import uiutils "github.com/codegen-x/ui8kit/packages/kit-compose/htmltemplate/src/orgutils"
+
+// Lucide icons (lucide.dev), markup shared with every runtime (src/manual.ts).
+var (
+${Object.entries(LUCIDE).map(([k, v]) => `\t${`lucide${k[0].toUpperCase()}${k.slice(1)}`.padEnd(Math.max(...Object.keys(LUCIDE).map((x) => x.length)) + 6)} = uiutils.Raw(${JSON.stringify(v)})`).join("\n")}
+)
 `);
   return out;
 }

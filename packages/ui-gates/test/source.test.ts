@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
 import { PRIMITIVE_OF, RAW_ALLOWED, checkSourceText } from "../src/source.mjs";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
 const rules = (src: string, file: string, allow?: string[]) => checkSourceText(src, file, { allow }).map((p: { rule: string; message: string }) => `${p.rule} ${p.message}`);
 
@@ -50,4 +52,16 @@ test("TrustedHtml: the raw forms of the runtimes print markup from data, so the 
   ];
   for (const [src, file] of forms) expect([file, rules(src, file)]).toEqual([file, []]);
   expect(rules(`<Prose>{@html htmlOf(content)}<h2>x</h2></Prose>`, "c.svelte")).toEqual(["raw-html <h2>: use Text"]);
+});
+
+test("Go html/template: rules/fixtures/htmltemplate — trusted conversions only in orgutils/, markup in string literals checked", () => {
+  const dir = path.resolve(import.meta.dir, "../../../rules/fixtures/htmltemplate");
+  const rules = (f: string) => checkSourceText(readFileSync(path.join(dir, f), "utf8"), path.join(dir, f)).map((x) => `${x.rule}:${x.line}`);
+  expect(rules("trusted-conversion.bad.go")).toEqual(["trusted-conversion:14", "trusted-conversion:18"]);
+  expect(rules("trusted-conversion.ok.go")).toEqual([]);
+  expect(rules("raw-html.bad.go").filter((r) => r.startsWith("raw-html"))).toEqual(["raw-html:5", "raw-html:5"]);
+  expect(rules("raw-html.ok.go")).toEqual([]);
+  // the same conversion inside orgutils/ (the helpers that build trusted markup) is allowed
+  const src = readFileSync(path.join(dir, "trusted-conversion.bad.go"), "utf8");
+  expect(checkSourceText(src, "/x/htmltemplate/src/orgutils/html.go").filter((x) => x.rule === "trusted-conversion")).toEqual([]);
 });

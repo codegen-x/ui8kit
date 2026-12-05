@@ -11,7 +11,7 @@ import { blockCases, normalizeHtml } from "../../compose-gen";
 import { isSafeUrl, srcsetOf, styleOf } from "../../compose-gen/runtimes/core/assets/ts/safe";
 import { loadOrganisms } from "../src/organisms";
 import { SERVER_ORG_RT } from "../src/server-organisms";
-import { norm as tokens } from "./shared";
+import { goUrlNormalized, norm as tokens } from "./shared";
 import { JS_RT, REQUIRED, SERVER, jsRenderer, type Case } from "./render-all";
 
 export const HTML_PAYLOADS = [
@@ -194,7 +194,8 @@ for (const rt of SERVER_ORG_RT) {
       const c = all[i]!;
       if (h.startsWith("ERROR:")) { if (i < strings.length) problems.push(`${c.label}: ${h}`); return; }
       problems.push(...[...domProblems(h), ...childrenProblems(h, c)].map((p) => `${c.label}: ${p}`));
-      if (!react[i]!.startsWith("ERROR:") && norm(h) !== norm(react[i]!)) problems.push(`${c.label}: differs from react`);
+      const go = (x: string) => (rt === "htmltemplate" ? goUrlNormalized(x) : x); // html/template percent-normalizes URLs
+      if (!react[i]!.startsWith("ERROR:") && norm(go(h)) !== norm(go(react[i]!))) problems.push(`${c.label}: differs from react`);
     });
     if (problems.length) console.error(`${rt}: ${problems.length} problems\n` + problems.slice(0, 40).join("\n"));
     expect(problems).toEqual([]);

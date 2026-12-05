@@ -19,8 +19,9 @@ const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCas
 const JS_RT = ["react", "svelte", "vue", "solid"] as const;
 const RT = [...JS_RT, ...SERVER_RT, "minijinja"] as const;
 const KIT = path.resolve(root, "../kit");
-/** kitmod/ui, kitmod/utils -> the installed templ kit (go module root for the compositions) */
-const LINKS: [string, string][] = [["templ/kitmod/ui", "../../../kit/templ/src/ui"], ["templ/kitmod/utils", "../../../kit/templ/src/utils"]];
+/** kitmod/ui, kitmod/utils -> the installed templ / html/template kit (go module root for the compositions) */
+const LINKS: [string, string][] = [["templ/kitmod/ui", "../../../kit/templ/src/ui"], ["templ/kitmod/utils", "../../../kit/templ/src/utils"],
+  ["htmltemplate/kitmod/ui", "../../../kit/htmltemplate/src/ui"], ["htmltemplate/kitmod/utils", "../../../kit/htmltemplate/src/utils"]];
 
 // every brick, also a bare one (SelectOption, OptGroup: the primitive, no classes) in the JS runtimes, where the organisms import
 // all bricks from ../compose; the server templates include the primitive itself (Option/OptGroup props there have no Class)

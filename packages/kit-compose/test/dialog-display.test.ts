@@ -1,7 +1,7 @@
 // A recipe on the native <dialog> (Dialog, Sheet, any brick whose primitive is Dialog) may set `display` only while it is open
 // (`open:flex`): an author display utility beats the UA rule `dialog:not([open]) { display: none }`, so a closed dialog stays on the
 // page (da922a2f: the Stock Theme sheet drawn again below the results). Checked on the authored variants and on the recipes every
-// runtime ships (TS for svelte/react/vue/solid, compose.json for templ/twig/latte/jinja2/minijinja).
+// runtime ships (TS for svelte/react/vue/solid, compose.json for templ/htmltemplate/twig/latte/jinja2/minijinja).
 import { expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -37,7 +37,7 @@ for (const id of dialogRecipes) test(`variants/${id}: display only while open`, 
   expect(closedDisplay(classesOf(RECIPES[id]!))).toEqual([]);
 });
 
-const TS = ["svelte", "react", "vue", "solid"], JSON_RT = ["templ", "twig", "latte", "jinja2", "minijinja"];
+const TS = ["svelte", "react", "vue", "solid"], JSON_RT = ["templ", "htmltemplate", "twig", "latte", "jinja2", "minijinja"];
 for (const rt of [...TS, ...JSON_RT]) test(`${rt}: the shipped dialog recipes set display only while open`, async () => {
   let shipped: Record<string, Recipe>;
   if (TS.includes(rt)) {

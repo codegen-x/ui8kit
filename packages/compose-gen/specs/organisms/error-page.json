@@ -331,6 +331,7 @@
     "minijinja": true,
     "twig": true,
     "latte": true,
-    "templ": true
+    "templ": true,
+    "htmltemplate": true
   }
 }

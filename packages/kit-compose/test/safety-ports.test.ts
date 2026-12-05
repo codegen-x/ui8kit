@@ -1,4 +1,4 @@
-// The output safety of the PHP (Twig, Latte), Python (Jinja2), Rust (MiniJinja) and Go (templ) runtimes held to the vectors of the TypeScript one
+// The output safety of the PHP (Twig, Latte), Python (Jinja2), Rust (MiniJinja) and Go (templ, html/template) runtimes held to the vectors of the TypeScript one
 // (compose-gen/runtimes/core/test/safety-vectors.json, assets/ts/safe.ts): each port reads the vectors and answers them, the
 // answers must be the wanted ones. Without a toolchain the port is skipped; UI8KIT_REQUIRE_ALL_RUNTIMES=1 fails instead.
 import { expect, test } from "bun:test";
@@ -161,6 +161,19 @@ const ports: Record<string, { missing: () => string | null; run: (tmp: string) =
       const mod = readFileSync(path.join(ROOT, "templ/go.mod"), "utf8").replace(/^module .*$/m, "module probe");
       writeFileSync(path.join(tmp, "go.mod"), mod);
       cpSync(path.join(ROOT, "templ/go.sum"), path.join(tmp, "go.sum"));
+      mkdirSync(path.join(tmp, "cmd"));
+      writeFileSync(path.join(tmp, "cmd/main.go"), go);
+      return execFileSync("go", ["run", "./cmd", VECTORS, ENT], { cwd: tmp, encoding: "utf8", env: { ...process.env, GOFLAGS: "-mod=mod" } });
+    },
+  },
+  // the html/template organism helpers as generated (kit-compose htmltemplate/src/orgutils: the templ ones without templ + html.go)
+  "go-htmltemplate": {
+    missing: () => (ok("go", ["version"]) ? null : "go not found"),
+    run: (tmp) => {
+      const src = path.join(ROOT, "htmltemplate/src/orgutils");
+      mkdirSync(path.join(tmp, "uiutils"));
+      for (const f of readdirSync(src).filter((f) => f.endsWith(".go"))) cpSync(path.join(src, f), path.join(tmp, "uiutils", f));
+      writeFileSync(path.join(tmp, "go.mod"), "module probe\n\ngo 1.26.0\n");
       mkdirSync(path.join(tmp, "cmd"));
       writeFileSync(path.join(tmp, "cmd/main.go"), go);
       return execFileSync("go", ["run", "./cmd", VECTORS, ENT], { cwd: tmp, encoding: "utf8", env: { ...process.env, GOFLAGS: "-mod=mod" } });

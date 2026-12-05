@@ -1,4 +1,4 @@
-# CI: bun run check with every runtime toolchain present (Go for templ, PHP 8.4 + composer for Twig, Python 3.13 for Jinja2, Rust (cargo, preinstalled on the runner) for MiniJinja, PHP for Latte).
+# CI: bun run check with every runtime toolchain present (Go for templ and html/template, PHP 8.4 + composer for Twig, Python 3.13 for Jinja2, Rust (cargo, preinstalled on the runner) for MiniJinja, PHP for Latte).
 # UI8KIT_REQUIRE_ALL_RUNTIMES=1 turns a skipped runtime group into a failure, so the static runtimes always run here.
 name: ci
 

@@ -11,7 +11,7 @@ Primitives come from the public UI8Kit 3 toolchain, installed by the CLI, never 
 - CLI: [ui8kit](https://www.npmjs.com/package/ui8kit) 3.2.1 ([ui8kit/cli](https://github.com/ui8kit/cli)), a root devDependency
 - data contract: [@ui8kit/contract](https://www.npmjs.com/package/@ui8kit/contract) 0.2.0 ([ui8kit/contract](https://github.com/ui8kit/contract)), used by `codex:validate`
 
-`packages/kit/<runtime>` (svelte, react, vue, solid, templ, twig, latte, jinja2, minijinja) holds the 19 primitives + slot and utils, each with
+`packages/kit/<runtime>` (svelte, react, vue, solid, templ, htmltemplate, twig, latte, jinja2, minijinja) holds the 19 primitives + slot and utils, each with
 `ui8kit.config.json` and `ui8kit.lock.json`. Install or refresh one runtime:
 
 ```
@@ -37,7 +37,7 @@ fails on any import or path back into them). Skins: `packages/skins`; rules gate
 - Tests (`bun run test`): DOM parity of every composition between runtimes, the rendered HTML of every case through html-validate and
   axe-core (jsdom), recipes: colors only by tokens, no half steps.
 - `packages/ui-gates` (portable, no repo deps): `ui-gates source <dirs>` fails on a raw HTML tag where a primitive exists and on a Box/Text
-  `tag` outside the HTML5 allowlist (tsx/jsx, svelte, vue, templ, twig, latte, jinja2, MiniJinja .html); `ui-gates html <cases.json>` runs html-validate +
+  `tag` outside the HTML5 allowlist (tsx/jsx, svelte, vue, templ, twig, latte, jinja2, MiniJinja .html; Go .go: markup in string literals, no template.HTML(...) outside orgutils/); `ui-gates html <cases.json>` runs html-validate +
   axe-core. `bun run gates:source` is part of `bun run check`.
 - Migration status: compositions and the 253 organisms on all 8 runtimes (parity with React on the 526 gallery block cases of the 111
   blocks), screens and the 4 host apps on compose-gen; magazine, discovery, panorama and taste-screens import `@codegen-x/svelte-compose`.
@@ -52,6 +52,6 @@ fails on any import or path back into them). Skins: `packages/skins`; rules gate
   ui-gates + skins check + codex blocks + rules gate + codex:validate + typecheck + test), `bun run lint:px`, `bun run audit:push`.
   Touching blocks, screens or hosts: also `bun run build:hosts && bun run e2e` (compose-gen e2e, needs Chrome).
 - kit-compose tests can run out of memory in one process; per file: `bun run --cwd packages/kit-compose test`. CI sets
-  `UI8KIT_REQUIRE_ALL_RUNTIMES=1` (a skipped templ/twig/jinja2/minijinja/latte toolchain fails).
+  `UI8KIT_REQUIRE_ALL_RUNTIMES=1` (a skipped templ/htmltemplate/twig/jinja2/minijinja/latte toolchain fails).
 - Grid 8 + 4 (no half steps), colors only by tokens, icons Lucide only. See `.cursor/rules`.
 - Do not copy primitives from ui8kit/codegen or the registry into the repo; install them with `bunx ui8kit@3 add`.
